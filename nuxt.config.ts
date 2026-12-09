@@ -1,7 +1,8 @@
 export default defineNuxtConfig({
   app: {
     head: {
-      htmlAttrs: { lang: "en" },
+      // `frappe` pins the Catppuccin flavor regardless of OS light/dark mode.
+      htmlAttrs: { lang: "en", class: "frappe" },
       link: [
         {
           rel: "preload",
@@ -43,8 +44,8 @@ export default defineNuxtConfig({
     build: {
       markdown: {
         highlight: {
-          // Match the site's Dracula palette
-          theme: "dracula",
+          // Match the site's Catppuccin Frappé palette
+          theme: "catppuccin-frappe",
           langs: [
             "bash",
             "shell",

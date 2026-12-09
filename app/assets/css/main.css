@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+@import "@catppuccin/tailwindcss/frappe.css";
 
 /* Self-hosted fonts (files live in public/fonts) */
 @font-face {
@@ -29,25 +30,28 @@
 @theme static {
   --font-sans: "Proxima Nova", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
-  /* Dracula palette */
-  --color-lighter: #424450;
-  --color-light: #343746;
-  --color-base: #282a36;
-  --color-dark: #21222c;
-  --color-darker: #191a21;
-  --color-gray: #424450;
-  --color-light-gray: #5d6574;
-  --color-selection: #44475a;
-  --color-comment: #6272a4;
-  --color-white: #f8f8f2;
-  --color-cyan: #8be9fd;
-  --color-green: #50fa7b;
-  --color-orange: #ffb86c;
-  --color-pink: #ff79c6;
-  --color-purple: #bd93f9;
-  --color-red: #ff5555;
-  --color-yellow: #f1fa8c;
+@theme inline {
+  /* Site color roles, mapped to the official Catppuccin palette
+     (@catppuccin/tailwindcss, flavor pinned by the `frappe` class on <html>) */
+  --color-lighter: var(--catppuccin-color-surface1);
+  --color-light: var(--catppuccin-color-surface0);
+  --color-base: var(--catppuccin-color-base);
+  --color-dark: var(--catppuccin-color-mantle);
+  --color-darker: var(--catppuccin-color-crust);
+  --color-gray: var(--catppuccin-color-surface1);
+  --color-light-gray: var(--catppuccin-color-overlay0);
+  --color-selection: var(--catppuccin-color-surface2);
+  --color-comment: var(--catppuccin-color-overlay2);
+  --color-white: var(--catppuccin-color-text);
+  --color-cyan: var(--catppuccin-color-sky);
+  --color-green: var(--catppuccin-color-green);
+  --color-orange: var(--catppuccin-color-peach);
+  --color-pink: var(--catppuccin-color-pink);
+  --color-purple: var(--catppuccin-color-mauve);
+  --color-red: var(--catppuccin-color-red);
+  --color-yellow: var(--catppuccin-color-yellow);
 }
 
 @layer base {
