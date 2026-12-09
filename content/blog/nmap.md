@@ -39,7 +39,7 @@ For fine tuned analysis, you can activate the `--packet-trace` flag, which tells
 For example:
 
 ```bash
-gradyl16@htb[/htb]$ sudo nmap 10.129.2.28 -p 21 --packet-trace -Pn -n --disable-arp-ping
+sudo nmap 10.129.2.28 -p 21 --packet-trace -Pn -n --disable-arp-ping
 ```
 
 ```
@@ -73,7 +73,7 @@ Some system administrators forget to filter the `UDP` ports along with the `TCP`
 Here is an example `UDP` scan:
 
 ```bash
-gradyl16@htb[/htb]$ sudo nmap 10.129.2.28 -F -sU
+sudo nmap 10.129.2.28 -F -sU
 ```
 
 ```
@@ -103,7 +103,7 @@ Here, I give my commands used to pass the knowledge check questions.
 First, we are asked to find all TCP ports on the target, submitting the total number as the answer. Even though we are trying to be comprehensive, it might be simple to get the answer. So, instead of starting with a full scan, we will do a quick one initially. I like to always save output as a rule of thumb; you never know when you'll need those scan results! My naming convention is: `<target-description>_<scan-type>_scan`. Since this is an HTB Academy module designed around nmap and we are performing an initials can, I call it `nmap-module_initial_scan`. Simple enough.
 
 ```bash
-sudo nmap <TARGET_IP> -oA nmap-module_initial_scan
+sudo nmap TARGET_IP -oA nmap-module_initial_scan
 ```
 
 ```
@@ -126,7 +126,7 @@ Nmap done: 1 IP address (1 host up) scanned in 0.85 seconds
 As we can see, we see a variety of popular ports are almost immediately shown as open. Since it took so little time and we are more concerned with accuracy over speed, let's conduct a full scan. Since it's still a `SYN` scan, it should be quick enough.
 
 ```bash
-sudo nmap -p- <TARGET_IP> -oA nmap-module_full_scan
+sudo nmap -p- TARGET_IP -oA nmap-module_full_scan
 ```
 
 ```
@@ -148,7 +148,7 @@ Nmap done: 1 IP address (1 host up) scanned in 294.83 seconds
 So, it turned out not to be very quick. In any case, our initial scan caught everything anyway. Our next task is to "enumerate the hostname". The only way I can think to do this would be to use the `-O` or `-sV` flags, which get operating system and service version information, respectively. Let's run the following:
 
 ```bash
-sudo nmap -O -sV <TARGET_IP> -oA nmap-module_hostname-discovery_scan
+sudo nmap -O -sV TARGET_IP -oA nmap-module_hostname-discovery_scan
 ```
 
 ```
@@ -204,7 +204,7 @@ To save in all formats (as I usually do), use the `-oA` flag.
 The XML output is very handy for writing up technical documentation later down the line. This is because we can easily convert it to HTML with `xsltproc`:
 
 ```bash
-gradyl16@htb[/htb]$ xsltproc target.xml -o target.html
+xsltproc target.xml -o target.html
 ```
 
 ```
@@ -238,8 +238,10 @@ The NSE (Nmap Scripting Engine) gives us the capability to write Lua scripts for
 You can specify which scripts you want to use at the command line by using the `--script` option. You can pass it either a category, a specific script, or a comma-separated list of scripts. For example:
 
 ```bash
-gradyl16@htb[/htb]$ sudo nmap 10.129.2.28 -p 25 --script banner,smtp-commands
+sudo nmap 10.129.2.28 -p 25 --script banner,smtp-commands
+```
 
+```
 Starting Nmap 7.80 ( https://nmap.org ) at 2020-06-16 23:21 CEST
 Nmap scan report for 10.129.2.28
 Host is up (0.050s latency).
@@ -258,7 +260,7 @@ MAC Address: DE:AD:00:00:BE:EF (Intel Corporate)
 If you run all scripts in the `vuln` category, `Nmap` will search vulnerability databases against detected service versions to provide information on actively vulnerable software. For example:
 
 ```bash
-gradyl16@htb[/htb]$ sudo nmap 10.129.2.28 -p 80 -sV --script vuln
+sudo nmap 10.129.2.28 -p 80 -sV --script vuln
 ```
 
 ```
@@ -304,7 +306,7 @@ Here is an example scan that optimizes the RTT (round trip time) taken by a give
 #### Default
 
 ```bash
-gradyl16@htb[/htb]$ sudo nmap 10.129.2.0/24 -F
+sudo nmap 10.129.2.0/24 -F
 ```
 
 ```
@@ -315,7 +317,7 @@ Nmap done: 256 IP addresses (10 hosts up) scanned in 39.44 seconds
 #### Optimized
 
 ```bash
-gradyl16@htb[/htb]$ sudo nmap 10.129.2.0/24 -F --initial-rtt-timeout 50ms --max-rtt-timeout 100ms
+sudo nmap 10.129.2.0/24 -F --initial-rtt-timeout 50ms --max-rtt-timeout 100ms
 ```
 
 ```
@@ -330,7 +332,7 @@ Another way to increase scan speed is by specifying the retry rate of sent packe
 #### Default
 
 ```bash
-gradyl16@htb[/htb]$ sudo nmap 10.129.2.0/24 -F | grep "/tcp" | wc -l
+sudo nmap 10.129.2.0/24 -F | grep "/tcp" | wc -l
 ```
 
 ```
@@ -340,7 +342,7 @@ gradyl16@htb[/htb]$ sudo nmap 10.129.2.0/24 -F | grep "/tcp" | wc -l
 #### Fewer Retries
 
 ```bash
-gradyl16@htb[/htb]$ sudo nmap 10.129.2.0/24 -F --max-retries 0 | grep "/tcp" | wc -l
+sudo nmap 10.129.2.0/24 -F --max-retries 0 | grep "/tcp" | wc -l
 ```
 
 ```
@@ -354,7 +356,7 @@ If we know our bandwidth (e.g., during a white box penetration test), then we ca
 #### Default
 
 ```bash
-gradyl16@htb[/htb]$ sudo nmap 10.129.2.0/24 -F
+sudo nmap 10.129.2.0/24 -F
 ```
 
 ```
@@ -365,7 +367,7 @@ Nmap done: 256 IP addresses (10 hosts up) scanned in 29.83 seconds
 #### Optimized
 
 ```bash
-gradyl16@htb[/htb]$ sudo nmap 10.129.2.0/24 -F --min-rate 300
+sudo nmap 10.129.2.0/24 -F --min-rate 300
 ```
 
 ```
@@ -413,7 +415,7 @@ Unlike firewalls and their rules, detecting IDS/IPS is much more difficult as th
 Network administrators block certain subnets in certain regions from communicating with their internal network in practice, for reasons that are organization-specific. In these cases, we can use `Nmap`'s decoy (`-D`) flag. This instructs `Nmap` to spoof the IP header to disguise the true origin of the sent packet. It is critical to note that the decoys must be alive. Else, the service on the target host may be unreachable due to `SYN` flooding security mechanisms. Here is an example scan along with the results:
 
 ```bash
-gradyl16@htb[/htb]$ sudo nmap 10.129.2.28 -p 80 -sS -Pn -n --disable-arp-ping --packet-trace -D RND:5
+sudo nmap 10.129.2.28 -p 80 -sS -Pn -n --disable-arp-ping --packet-trace -D RND:5
 ```
 
 ```
@@ -448,7 +450,7 @@ Examples:
 #### SYN-Scan of Filtered Port
 
 ```bash
-gradyl16@htb[/htb]$ sudo nmap 10.129.2.28 -p50000 -sS -Pn -n --disable-arp-ping --packet-trace
+sudo nmap 10.129.2.28 -p50000 -sS -Pn -n --disable-arp-ping --packet-trace
 ```
 
 ```
@@ -467,7 +469,7 @@ Nmap done: 1 IP address (1 host up) scanned in 2.06 seconds
 #### SYN-Scan From DNS Port
 
 ```bash
-gradyl16@htb[/htb]$ sudo nmap 10.129.2.28 -p50000 -sS -Pn -n --disable-arp-ping --packet-trace --source-port 53
+sudo nmap 10.129.2.28 -p50000 -sS -Pn -n --disable-arp-ping --packet-trace --source-port 53
 ```
 
 ```
