@@ -3,7 +3,7 @@
     :href="href"
     :target="isExternal ? '_blank' : target"
     :rel="isExternal ? 'noopener noreferrer' : undefined"
-    class="text-purple hover:underline"
+    class="text-ctp-blue hover:text-ctp-sky hover:underline transition-colors"
   >
     <slot />
   </NuxtLink>

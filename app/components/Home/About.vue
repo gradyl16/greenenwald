@@ -9,7 +9,7 @@
           Professor
 
           <NuxtLink
-            class="text-comment underline"
+            class="text-ctp-blue underline hover:text-ctp-sky transition-colors"
             to="https://nikita-phd.pages.dev"
             target="_blank"
             rel="noopener"

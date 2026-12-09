@@ -3,7 +3,7 @@
     <Transition name="fade" mode="out-in">
       <div :key="isBlog ? 'blog' : 'home'">
         <ProseH1>{{ content.headline }}</ProseH1>
-        <p class="!text-orange mt-2">{{ content.tagline }}</p>
+        <p class="!text-ctp-subtext0 mt-2">{{ content.tagline }}</p>
       </div>
     </Transition>
   </BaseContainer>

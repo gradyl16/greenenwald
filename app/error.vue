@@ -13,7 +13,7 @@
           }}
         </ProseP>
         <button
-          class="inline-block p-3 mt-2 font-semibold text-cyan/70 bg-light/50 rounded-xl outline outline-light hover:outline-lighter hover:text-purple transition-all duration-300"
+          class="inline-block px-4 py-3 mt-2 font-semibold text-ctp-base bg-ctp-mauve rounded-xl hover:bg-ctp-mauve/85 transition-all duration-300"
           @click="clearError({ redirect: backTo })"
         >
           {{ backLabel }}

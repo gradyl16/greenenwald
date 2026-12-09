@@ -32,34 +32,15 @@
   --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@theme inline {
-  /* Site color roles, mapped to the official Catppuccin palette
-     (@catppuccin/tailwindcss, flavor pinned by the `frappe` class on <html>) */
-  --color-lighter: var(--catppuccin-color-surface1);
-  --color-light: var(--catppuccin-color-surface0);
-  --color-base: var(--catppuccin-color-base);
-  --color-dark: var(--catppuccin-color-mantle);
-  --color-darker: var(--catppuccin-color-crust);
-  --color-gray: var(--catppuccin-color-surface1);
-  --color-light-gray: var(--catppuccin-color-overlay0);
-  --color-selection: var(--catppuccin-color-surface2);
-  --color-comment: var(--catppuccin-color-overlay2);
-  --color-white: var(--catppuccin-color-text);
-  --color-cyan: var(--catppuccin-color-sky);
-  --color-green: var(--catppuccin-color-green);
-  --color-orange: var(--catppuccin-color-peach);
-  --color-pink: var(--catppuccin-color-pink);
-  --color-purple: var(--catppuccin-color-mauve);
-  --color-red: var(--catppuccin-color-red);
-  --color-yellow: var(--catppuccin-color-yellow);
-}
-
 @layer base {
+  /* Catppuccin style guide roles: base pane, text body copy, rosewater
+     cursor, overlay2 selection at 20-30% opacity. The flavor is pinned by the
+     `frappe` class on <html> (nuxt.config.ts). */
   body {
-    @apply bg-base text-comment;
+    @apply bg-ctp-base text-ctp-text caret-ctp-rosewater;
   }
 
   ::selection {
-    @apply bg-selection text-white;
+    @apply bg-ctp-overlay2/25;
   }
 }
