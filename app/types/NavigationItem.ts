@@ -17,6 +17,8 @@ export interface NavigationItem {
 export interface MenuItem extends NavigationItem {
   label: string;
   icon?: string;
+  /** Classes for the icon, e.g. its accent color. */
+  iconClass?: string;
 }
 
 /** Item rendered by <CustomLink> (icon carries its own styling). */

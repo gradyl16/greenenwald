@@ -16,9 +16,9 @@ export default defineAppConfig({
     accordion: {
       slots: {
         trigger: "text-xl text-ctp-text hover:text-ctp-mauve",
-        body: "text-base text-ctp-subtext1",
+        body: "text-base text-ctp-subtext0",
         trailingIcon: "text-ctp-overlay1",
-        leadingIcon: "text-ctp-mauve",
+        leadingIcon: "text-ctp-overlay1",
         item: "border-ctp-surface0",
       },
     },

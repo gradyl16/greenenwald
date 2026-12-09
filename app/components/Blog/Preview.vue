@@ -2,21 +2,19 @@
   <NuxtLink :to="post.path" class="block group h-full">
     <BaseCard class="h-full">
       <ProseH3
-        class="group-hover:text-ctp-mauve transition-colors duration-300"
+        class="!text-ctp-lavender group-hover:!text-ctp-mauve transition-colors duration-300"
       >
         {{ post.title }}
       </ProseH3>
       <time
         v-if="post.date"
         :datetime="post.date"
-        class="block -mt-3 mb-3 text-xs text-ctp-overlay1"
+        class="block -mt-3 mb-3 text-xs text-ctp-peach"
       >
         {{ formattedDate }}
       </time>
       <div class="h-px bg-ctp-surface0" />
-      <ProseP class="mt-4 text-sm text-ctp-subtext1">{{
-        post.description
-      }}</ProseP>
+      <ProseP class="mt-4 text-sm">{{ post.description }}</ProseP>
     </BaseCard>
   </NuxtLink>
 </template>

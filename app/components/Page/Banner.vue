@@ -2,8 +2,8 @@
   <BaseContainer class="mt-2 text-center">
     <Transition name="fade" mode="out-in">
       <div :key="isBlog ? 'blog' : 'home'">
-        <ProseH1>{{ content.headline }}</ProseH1>
-        <p class="!text-ctp-subtext0 mt-2">{{ content.tagline }}</p>
+        <ProseH1 class="mx-auto">{{ content.headline }}</ProseH1>
+        <p class="!text-ctp-pink mt-2">{{ content.tagline }}</p>
       </div>
     </Transition>
   </BaseContainer>

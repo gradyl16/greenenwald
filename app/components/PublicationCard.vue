@@ -10,7 +10,7 @@
       class="group inline-block no-underline"
     >
       <ProseH4
-        class="flex items-center gap-2 !my-0 !text-ctp-text transition-colors duration-300"
+        class="flex items-center gap-2 !my-0 !text-ctp-lavender transition-colors duration-300"
         :class="{ 'group-hover:!text-ctp-mauve': pub.pdf }"
       >
         {{ pub.title }}
@@ -55,10 +55,10 @@
     </p>
     <p
       v-if="pub.award"
-      class="mt-1 font-semibold italic text-ctp-yellow flex items-center gap-2"
+      class="mt-2 w-fit rounded-full bg-linear-120 from-ctp-yellow to-ctp-peach px-3 py-1 text-sm font-semibold text-ctp-crust flex items-center gap-2"
     >
       {{ pub.award.title }}
-      <Icon name="uil:trophy" size="1em" mode="svg" class="text-ctp-yellow" />
+      <Icon name="uil:trophy" size="1em" mode="svg" />
     </p>
   </BaseCard>
 </template>
