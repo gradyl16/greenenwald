@@ -40,4 +40,16 @@ useSeoMeta({
   opacity: 0;
   filter: blur(1rem);
 }
+
+.fade-enter-active,
+.fade-leave-active {
+  transition:
+    opacity 0.3s,
+    filter 0.3s;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  filter: blur(1rem);
+}
 </style>
