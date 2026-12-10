@@ -3,7 +3,7 @@
     :href="href"
     :target="isExternal ? '_blank' : target"
     :rel="isExternal ? 'noopener noreferrer' : undefined"
-    class="text-purple hover:underline"
+    class="text-ctp-blue hover:text-ctp-sky hover:underline transition-colors"
   >
     <slot />
   </NuxtLink>
@@ -15,6 +15,5 @@ const props = defineProps<{
   target?: string;
 }>();
 
-// Only off-site links open in a new tab; #anchors and internal pages stay put.
 const isExternal = computed(() => /^(https?:)?\/\//.test(props.href ?? ""));
 </script>

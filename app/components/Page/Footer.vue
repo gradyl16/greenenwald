@@ -1,11 +1,11 @@
 <template>
-  <footer class="bg-dark bottom-0">
+  <footer class="bg-ctp-crust border-t border-ctp-surface0 bottom-0">
     <nav class="grid grid-flow-col gap-4 justify-center p-4">
       <CustomLink
         v-for="item in internalLinks"
         :key="item.to"
         :item="item"
-        :class="route.path === item.to ? 'text-purple' : 'text-light-gray'"
+        :class="route.path === item.to ? 'text-ctp-mauve' : 'text-ctp-overlay1'"
       />
     </nav>
 
@@ -21,8 +21,8 @@ import type { LinkItem } from "~/types/NavigationItem";
 const route = useRoute();
 
 const internalLinks: LinkItem[] = [
-  { label: "Home", to: "/", class: "hover:text-white" },
-  { label: "Blog", to: "/blog", class: "hover:text-white" },
+  { label: "Home", to: "/", class: "hover:text-ctp-text" },
+  { label: "Blog", to: "/blog", class: "hover:text-ctp-text" },
 ];
 const externalLinks: LinkItem[] = [
   {
@@ -33,7 +33,8 @@ const externalLinks: LinkItem[] = [
       name: "uil:github",
       size: "3em",
       mode: "svg",
-      class: "text-pink hover:text-red transition-colors duration-300",
+      class:
+        "text-ctp-mauve hover:text-ctp-pink transition-colors duration-300",
     },
   },
   {
@@ -44,7 +45,7 @@ const externalLinks: LinkItem[] = [
       name: "uil:linkedin",
       size: "3em",
       mode: "svg",
-      class: "text-green hover:text-cyan transition-colors duration-300",
+      class: "text-ctp-blue hover:text-ctp-sky transition-colors duration-300",
     },
   },
 ];

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="rounded-xl border border-lighter border-light/40 bg-base/40 p-5 sm:p-6 hover:border-white/60 hover:bg-light/60 hover:shadow-lg transition duration-300"
+    class="rounded-xl border border-ctp-surface0 bg-ctp-base p-5 sm:p-6 hover:border-ctp-mauve/60 hover:bg-ctp-surface0/40 transition duration-300"
   >
     <slot />
   </div>

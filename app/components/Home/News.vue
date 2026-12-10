@@ -8,7 +8,7 @@
 <script setup lang="ts">
 import type { AccordionItem } from "@nuxt/ui";
 
-const items: AccordionItem[] = [
+const entries: AccordionItem[] = [
   {
     label: "Passed the Qualifying Exam",
     icon: "uil:presentation-check",
@@ -46,4 +46,16 @@ const items: AccordionItem[] = [
       "I accepted a winter sprinternship at Nvisia! I will be working as a DevSecOps Engineer on an internal profile building service that will aid in marketing their consultants to clients, getting exposure to Azure Cloud platforms along the way.",
   },
 ];
+
+const ACCENTS = [
+  "text-ctp-peach",
+  "text-ctp-green",
+  "text-ctp-blue",
+  "text-ctp-pink",
+  "text-ctp-teal",
+];
+const items = entries.map((item, i) => ({
+  ...item,
+  ui: { leadingIcon: ACCENTS[i % ACCENTS.length] },
+}));
 </script>

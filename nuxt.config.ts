@@ -1,7 +1,7 @@
 export default defineNuxtConfig({
   app: {
     head: {
-      htmlAttrs: { lang: "en" },
+      htmlAttrs: { lang: "en", class: "frappe" },
       link: [
         {
           rel: "preload",
@@ -43,8 +43,7 @@ export default defineNuxtConfig({
     build: {
       markdown: {
         highlight: {
-          // Match the site's Dracula palette
-          theme: "dracula",
+          theme: "catppuccin-frappe",
           langs: [
             "bash",
             "shell",
@@ -61,7 +60,6 @@ export default defineNuxtConfig({
     },
   },
   ui: {
-    // Fonts are self-hosted via @font-face in main.css; skip @nuxt/fonts.
     fonts: false,
   },
   css: ["~/assets/css/main.css"],
