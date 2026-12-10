@@ -17,7 +17,5 @@
 </template>
 
 <script setup lang="ts">
-import type { LinkItem } from "~/types/NavigationItem";
-
 const { item } = defineProps<{ item: LinkItem }>();
 </script>

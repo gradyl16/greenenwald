@@ -16,8 +16,6 @@
 </template>
 
 <script setup lang="ts">
-import type { LinkItem } from "~/types/NavigationItem";
-
 const route = useRoute();
 
 const internalLinks: LinkItem[] = [

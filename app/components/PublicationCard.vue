@@ -64,7 +64,6 @@
 
 <script setup lang="ts">
 import { NuxtLink } from "#components";
-import type { Publication } from "~/types/Publication";
 
 const SELF = "Dylen Greenenwald";
 

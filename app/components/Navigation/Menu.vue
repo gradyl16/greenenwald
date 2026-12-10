@@ -19,8 +19,6 @@
 </template>
 
 <script setup lang="ts">
-import type { MenuItem } from "~/types/NavigationItem";
-
 defineProps<{
   intraItems?: MenuItem[];
   interItems: MenuItem[];

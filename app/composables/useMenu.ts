@@ -1,5 +1,3 @@
-import type { MenuItem } from "~/types/NavigationItem";
-
 export const useMenu = () => {
   const route = useRoute();
   const isBlog = computed(() => route.path.startsWith("/blog"));
