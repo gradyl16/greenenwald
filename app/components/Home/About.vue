@@ -2,7 +2,7 @@
   <BaseContainer>
     <ProseH2 class="!mt-0">About</ProseH2>
     <div class="flex flex-col sm:flex-row sm:items-start">
-      <div class="flex flex-col mr-6">
+      <div class="flex flex-col sm:mr-6">
         <ProseP>
           Welcome, visitor! I am Ph.D. candidate in Computer Science at the
           University of Illinois Urbana-Champaign, advised by Professor
@@ -38,6 +38,7 @@
         </ProseP>
       </div>
       <NuxtPicture
+        class="hidden sm:block"
         src="/images/portrait.webp"
         alt="Portrait of Dylen Greenenwald"
         :img-attrs="{

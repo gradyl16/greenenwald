@@ -3,7 +3,7 @@
     :external="item.external"
     :to="item.to"
     :target="item.target"
-    class="flex items-center gap-2 p-2 mx-2 rounded-xl text-ctp-subtext1 hover:text-ctp-text hover:bg-ctp-surface0 transition-all duration-300"
+    class="flex items-center gap-1.5 sm:gap-2 p-2 sm:mx-2 rounded-xl text-ctp-subtext1 hover:text-ctp-text hover:bg-ctp-surface0 transition-all duration-300"
   >
     <Icon
       v-if="item.icon"

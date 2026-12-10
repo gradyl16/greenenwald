@@ -10,7 +10,7 @@
       class="group inline-block no-underline"
     >
       <ProseH4
-        class="flex items-center gap-2 !my-0 !text-ctp-mauve transition-colors duration-300"
+        class="flex items-center gap-2 !my-0 max-sm:!text-[0.9375rem] !text-ctp-mauve transition-colors duration-300"
         :class="{ 'group-hover:!text-ctp-pink': pub.pdf }"
       >
         {{ pub.title }}
@@ -49,12 +49,12 @@
         {{ pub.venue.name }}
       </NuxtLink>
     </p>
-    <p class="mt-1 text-sm text-ctp-overlay1">
+    <p class="mt-1 text-xs sm:text-sm text-ctp-overlay1">
       {{ pub.venue.date }}, {{ pub.venue.loc }}
     </p>
     <p
       v-if="pub.award"
-      class="mt-2 w-fit rounded-full bg-linear-120 from-ctp-yellow to-ctp-peach px-3 py-1 text-sm font-semibold text-ctp-crust flex items-center gap-2"
+      class="mt-2 w-fit rounded-2xl sm:rounded-full bg-linear-120 from-ctp-yellow to-ctp-peach px-3 py-1 text-xs sm:text-sm font-semibold text-ctp-crust flex items-center gap-2"
     >
       {{ pub.award.title }}
       <Icon name="uil:trophy" size="1em" mode="svg" />

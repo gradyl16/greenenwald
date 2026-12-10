@@ -16,8 +16,8 @@ export default defineAppConfig({
     accordion: {
       slots: {
         trigger:
-          "text-xl text-ctp-text transition-colors duration-300 hover:text-ctp-lavender",
-        body: "text-base text-ctp-subtext0",
+          "text-base sm:text-xl text-ctp-text transition-colors duration-300 hover:text-ctp-lavender",
+        body: "text-sm sm:text-base text-ctp-subtext0",
         trailingIcon:
           "text-ctp-overlay1 transition-[color,transform,rotate] duration-300 group-hover:text-ctp-lavender",
         leadingIcon: "text-ctp-overlay1",

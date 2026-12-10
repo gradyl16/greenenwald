@@ -1,5 +1,5 @@
 <template>
-  <ul class="flex flex-col sm:flex-row">
+  <ul class="flex flex-wrap justify-center">
     <li v-for="item in items" :key="item.to">
       <NavigationItem :item="item" />
     </li>

@@ -37,7 +37,7 @@
             <Icon :name="item.icon!" :class="['size-4', item.ui.leadingIcon]" />
           </span>
         </span>
-        <span class="text-lg">
+        <span class="text-base sm:text-lg">
           {{ expanded ? "Show less" : `${folded.length} more` }}
         </span>
         <Icon

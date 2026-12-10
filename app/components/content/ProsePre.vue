@@ -1,10 +1,10 @@
 <template>
   <div
-    class="my-4 relative group font-mono text-sm rounded-md border border-ctp-surface0 bg-ctp-crust"
+    class="my-4 relative group font-mono text-xs sm:text-sm rounded-md border border-ctp-surface0 bg-ctp-crust"
   >
     <div
       v-if="showHeader"
-      class="flex justify-between items-center px-4 py-2 border-b border-ctp-surface0 text-ctp-subtext0"
+      class="flex justify-between items-center px-3 py-1.5 sm:px-4 sm:py-2 border-b border-ctp-surface0 text-ctp-subtext0"
     >
       <div class="flex items-center gap-2">
         <Icon :name="languageIcon" />
@@ -25,7 +25,7 @@
     <pre
       :class="[
         $props.class,
-        'relative overflow-x-auto p-4 !bg-transparent',
+        'relative overflow-x-auto p-3 sm:p-4 !bg-transparent',
         showHeader ? 'rounded-b-md' : 'rounded-md',
       ]"
     ><slot /></pre>
@@ -34,7 +34,8 @@
       type="button"
       :aria-label="copied ? 'Copied' : 'Copy code'"
       :title="copied ? 'Copied' : 'Copy code'"
-      class="absolute top-2 right-2 bg-ctp-surface0 text-ctp-subtext1 text-xs px-2 py-1 rounded border border-ctp-surface1 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-ctp-surface1 hover:text-ctp-text transition"
+      :class="showHeader && 'pointer-coarse:opacity-100'"
+      class="absolute top-1 right-2 sm:top-2 bg-ctp-surface0 text-ctp-subtext1 text-xs px-2 py-1 rounded border border-ctp-surface1 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-ctp-surface1 hover:text-ctp-text transition"
       @click="copyToClipboard"
     >
       <Icon v-if="copied" name="uil:check-circle" class="text-ctp-green" />

@@ -7,7 +7,7 @@
       <nav
         :key="route.path"
         :class="[
-          'flex flex-col sm:flex-row mx-4',
+          'flex flex-col sm:flex-row sm:mx-4',
           intraItems ? 'justify-between' : 'justify-center',
         ]"
       >
