@@ -15,6 +15,5 @@ const props = defineProps<{
   target?: string;
 }>();
 
-// Only off-site links open in a new tab; #anchors and internal pages stay put.
 const isExternal = computed(() => /^(https?:)?\/\//.test(props.href ?? ""));
 </script>

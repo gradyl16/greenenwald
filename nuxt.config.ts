@@ -1,7 +1,6 @@
 export default defineNuxtConfig({
   app: {
     head: {
-      // `frappe` pins the Catppuccin flavor regardless of OS light/dark mode.
       htmlAttrs: { lang: "en", class: "frappe" },
       link: [
         {
@@ -44,7 +43,6 @@ export default defineNuxtConfig({
     build: {
       markdown: {
         highlight: {
-          // Match the site's Catppuccin Frappé palette
           theme: "catppuccin-frappe",
           langs: [
             "bash",
@@ -62,7 +60,6 @@ export default defineNuxtConfig({
     },
   },
   ui: {
-    // Fonts are self-hosted via @font-face in main.css; skip @nuxt/fonts.
     fonts: false,
   },
   css: ["~/assets/css/main.css"],

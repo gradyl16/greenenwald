@@ -2,7 +2,6 @@
 @import "@nuxt/ui";
 @import "@catppuccin/tailwindcss/frappe.css";
 
-/* Self-hosted fonts (files live in public/fonts) */
 @font-face {
   font-family: "Proxima Nova";
   src: url("/fonts/ProximaNovaRegular.woff2") format("woff2");
@@ -33,9 +32,6 @@
 }
 
 @layer base {
-  /* Catppuccin style guide roles: base pane, text body copy, rosewater
-     cursor, overlay2 selection at 20-30% opacity. The flavor is pinned by the
-     `frappe` class on <html> (nuxt.config.ts). */
   body {
     @apply bg-ctp-base text-ctp-text caret-ctp-rosewater;
   }

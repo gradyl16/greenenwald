@@ -2,7 +2,6 @@
   <div
     class="my-4 relative group font-mono text-sm rounded-md border border-ctp-surface0 bg-ctp-crust"
   >
-    <!-- Filename / Language Header -->
     <div
       v-if="showHeader"
       class="flex justify-between items-center px-4 py-2 border-b border-ctp-surface0 text-ctp-subtext0"
@@ -64,7 +63,6 @@ const props = withDefaults(
   },
 );
 
-// Copy to clipboard functionality
 const copied = ref(false);
 let copiedTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -81,12 +79,10 @@ const copyToClipboard = async () => {
 
 onBeforeUnmount(() => clearTimeout(copiedTimer));
 
-// Show the header bar when there's something to put in it.
 const showHeader = computed(
   () => !!props.filename || (!!props.language && props.language !== "text"),
 );
 
-// Language-to-icon mapping
 const languageIconMap: Record<string, string> = {
   bash: "mdi:console",
   sh: "mdi:console",

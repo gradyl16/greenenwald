@@ -72,8 +72,6 @@ const props = defineProps<{
   pub: Publication;
 }>();
 
-// "A", "A and B", "A, B, and C" — with the separator attached to each name
-// so the template can style individual authors.
 const authors = computed(() => {
   const list = props.pub.authors;
   const n = list.length;
