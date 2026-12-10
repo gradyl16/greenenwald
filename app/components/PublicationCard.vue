@@ -10,8 +10,8 @@
       class="group inline-block no-underline"
     >
       <ProseH4
-        class="flex items-center gap-2 !my-0 !text-ctp-lavender transition-colors duration-300"
-        :class="{ 'group-hover:!text-ctp-mauve': pub.pdf }"
+        class="flex items-center gap-2 !my-0 !text-ctp-mauve transition-colors duration-300"
+        :class="{ 'group-hover:!text-ctp-pink': pub.pdf }"
       >
         {{ pub.title }}
         <Icon
@@ -29,8 +29,7 @@
       <template v-for="author in authors" :key="author.name">
         <span
           :class="{
-            'underline decoration-ctp-mauve text-ctp-text':
-              author.name === SELF,
+            'underline text-ctp-text': author.name === SELF,
           }"
           >{{ author.name }}</span
         >{{ author.sep }}

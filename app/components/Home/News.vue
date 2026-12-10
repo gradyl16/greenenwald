@@ -47,9 +47,9 @@ const entries: AccordionItem[] = [
   },
 ];
 
-// Full class names so Tailwind picks them up.
+// Full class names so Tailwind picks them up. No mauve: that is the
+// accordion's hover color.
 const ACCENTS = [
-  "text-ctp-mauve",
   "text-ctp-peach",
   "text-ctp-green",
   "text-ctp-blue",

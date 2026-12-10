@@ -2,7 +2,7 @@
   <NuxtLink :to="post.path" class="block group h-full">
     <BaseCard class="h-full">
       <ProseH3
-        class="!text-ctp-lavender group-hover:!text-ctp-mauve transition-colors duration-300"
+        class="!text-ctp-mauve group-hover:!text-ctp-pink transition-colors duration-300"
       >
         {{ post.title }}
       </ProseH3>
