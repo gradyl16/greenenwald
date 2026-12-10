@@ -19,7 +19,7 @@
         type="button"
         :aria-expanded="expanded"
         :aria-controls="foldId"
-        class="flex w-full items-center border-t border-ctp-surface0 py-3.5 text-ctp-subtext0 transition-colors hover:text-ctp-mauve focus-visible:outline-ctp-mauve"
+        class="flex w-full items-center border-t border-ctp-surface0 py-3.5 text-ctp-subtext0 transition-colors duration-300 hover:text-ctp-lavender"
         @click="expanded = !expanded"
       >
         <span
@@ -101,6 +101,7 @@ const ACCENTS = [
   "text-ctp-blue",
   "text-ctp-pink",
   "text-ctp-teal",
+  "text-ctp-mauve",
 ];
 const VISIBLE = 2;
 
