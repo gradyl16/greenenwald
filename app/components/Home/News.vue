@@ -1,7 +1,55 @@
 <template>
   <BaseContainer>
     <ProseH2>News</ProseH2>
-    <UAccordion :items="items" />
+    <UAccordion :items="visible" />
+    <template v-if="folded.length">
+      <div
+        :id="foldId"
+        :inert="!expanded"
+        :class="[
+          'grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none',
+          expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+        ]"
+      >
+        <div class="overflow-hidden">
+          <UAccordion :items="folded" class="border-t border-ctp-surface0" />
+        </div>
+      </div>
+      <button
+        type="button"
+        :aria-expanded="expanded"
+        :aria-controls="foldId"
+        class="flex w-full items-center border-t border-ctp-surface0 py-3.5 text-ctp-subtext0 transition-colors hover:text-ctp-mauve focus-visible:outline-ctp-mauve"
+        @click="expanded = !expanded"
+      >
+        <span
+          :class="[
+            'flex -space-x-2 overflow-hidden transition-all duration-300',
+            expanded ? 'max-w-0 opacity-0' : 'me-3 max-w-40',
+          ]"
+          aria-hidden="true"
+        >
+          <span
+            v-for="item in folded"
+            :key="item.label"
+            class="flex size-7 items-center justify-center rounded-full bg-ctp-surface0 ring-2 ring-ctp-mantle"
+          >
+            <Icon :name="item.icon!" :class="['size-4', item.ui.leadingIcon]" />
+          </span>
+        </span>
+        <span class="text-lg">
+          {{ expanded ? "Show less" : `${folded.length} more` }}
+        </span>
+        <Icon
+          name="lucide:chevron-down"
+          :class="[
+            'ms-auto size-5 transition-transform duration-300',
+            expanded && 'rotate-180',
+          ]"
+          aria-hidden="true"
+        />
+      </button>
+    </template>
   </BaseContainer>
 </template>
 
@@ -54,8 +102,15 @@ const ACCENTS = [
   "text-ctp-pink",
   "text-ctp-teal",
 ];
+const VISIBLE = 2;
+
 const items = entries.map((item, i) => ({
   ...item,
   ui: { leadingIcon: ACCENTS[i % ACCENTS.length] },
 }));
+const visible = items.slice(0, VISIBLE);
+const folded = items.slice(VISIBLE);
+
+const expanded = ref(false);
+const foldId = useId();
 </script>
