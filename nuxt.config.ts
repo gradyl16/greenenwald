@@ -104,6 +104,9 @@ export default defineNuxtConfig({
       content.readingTime = Math.max(1, Math.round(words / 200));
     },
   },
+  hub: {
+    database: true,
+  },
   ui: {
     fonts: false,
     colorMode: false,

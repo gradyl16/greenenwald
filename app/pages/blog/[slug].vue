@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="page">
     <ProseSection>
       <BaseContainer>
         <div
@@ -16,7 +16,7 @@
               collapsible
               class="mb-6 lg:hidden"
             />
-            <ContentRenderer v-if="page" :value="page" />
+            <ContentRenderer :value="page" />
             <BlogPostNav :current="route.path" />
           </article>
           <aside v-if="toc.length" class="hidden lg:block">
