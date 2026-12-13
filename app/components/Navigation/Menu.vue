@@ -10,6 +10,7 @@
           </ul>
         </nav>
         <div class="flex items-center">
+          <BlogSearch v-if="isBlog" />
           <PageThemeToggle />
         </div>
       </div>

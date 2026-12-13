@@ -13,6 +13,12 @@ export default defineAppConfig({
       error: "ctp-red",
       neutral: "gray",
     },
+    modal: {
+      slots: {
+        overlay: "bg-ctp-crust/70 backdrop-blur-sm",
+        content: "bg-ctp-mantle ring-ctp-surface0 divide-ctp-surface0",
+      },
+    },
     accordion: {
       slots: {
         label: "flex flex-1 items-baseline justify-between gap-3",
