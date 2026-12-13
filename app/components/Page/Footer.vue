@@ -1,6 +1,9 @@
 <template>
   <footer class="bg-ctp-crust border-t border-ctp-surface0 bottom-0">
-    <nav class="grid grid-flow-col gap-4 justify-center p-4">
+    <nav
+      aria-label="Footer"
+      class="grid grid-flow-col gap-4 justify-center p-4"
+    >
       <CustomLink
         v-for="item in internalLinks"
         :key="item.to"
@@ -9,7 +12,7 @@
       />
     </nav>
 
-    <nav class="flex justify-center gap-4 p-4">
+    <nav aria-label="Social" class="flex justify-center gap-4 p-4">
       <CustomLink v-for="item in externalLinks" :key="item.to" :item="item" />
     </nav>
   </footer>
@@ -25,6 +28,7 @@ const internalLinks: LinkItem[] = [
 const externalLinks: LinkItem[] = [
   {
     to: "https://github.com/gradyl16",
+    ariaLabel: "GitHub",
     target: "_blank",
     external: true,
     icon: {
@@ -37,6 +41,7 @@ const externalLinks: LinkItem[] = [
   },
   {
     to: "https://www.linkedin.com/in/dylen-greenenwald-a677441a1",
+    ariaLabel: "LinkedIn",
     target: "_blank",
     external: true,
     icon: {

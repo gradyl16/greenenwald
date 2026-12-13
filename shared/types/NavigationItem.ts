@@ -21,4 +21,5 @@ export interface MenuItem extends NavigationItem {
 
 export interface LinkItem extends NavigationItem {
   icon?: NavigationIcon;
+  ariaLabel?: string;
 }
