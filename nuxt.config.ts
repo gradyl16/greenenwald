@@ -61,6 +61,17 @@ export default defineNuxtConfig({
       },
     },
   },
+  hooks: {
+    "content:file:afterParse"({ file, content }) {
+      if (!file.id.startsWith("blog/")) return;
+      const words = file.body
+        .replace(/^---[\s\S]*?---/, "")
+        .replace(/```[\s\S]*?```/g, "")
+        .split(/\s+/)
+        .filter(Boolean).length;
+      content.readingTime = Math.max(1, Math.round(words / 200));
+    },
+  },
   ui: {
     fonts: false,
   },

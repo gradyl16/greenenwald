@@ -12,9 +12,7 @@ definePageMeta({
 });
 
 const route = useRoute();
-const { data: page } = await useAsyncData(route.path, () =>
-  queryCollection("blog").path(route.path).first(),
-);
+const { data: page } = await useBlogPost();
 
 if (!page.value) {
   throw createError({

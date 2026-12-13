@@ -7,6 +7,9 @@ export default defineContentConfig({
       source: "blog/**/*.md",
       schema: z.object({
         date: z.string().date(),
+        draft: z.boolean().default(false),
+        tags: z.array(z.string()).default([]),
+        readingTime: z.number().default(1),
       }),
     }),
   },
