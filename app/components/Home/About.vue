@@ -4,7 +4,7 @@
     <div class="flex flex-col sm:flex-row sm:items-start">
       <div class="flex flex-col sm:mr-6">
         <ProseP>
-          Welcome, visitor! I am Ph.D. candidate in Computer Science at the
+          Welcome, visitor! I am a Ph.D. candidate in Computer Science at the
           University of Illinois Urbana-Champaign, advised by Professor
 
           <NuxtLink
