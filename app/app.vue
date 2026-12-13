@@ -79,5 +79,4 @@ useSeoMeta({
 ::view-transition-new(root) {
   animation-duration: 0.3s;
 }
-
 </style>
