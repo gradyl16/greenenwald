@@ -53,5 +53,7 @@ useSeoMeta({
   description: page.value.description,
   ogDescription: page.value.description,
   ogType: "article",
+  articlePublishedTime: page.value.date,
+  articleTag: page.value.tags,
 });
 </script>

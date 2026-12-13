@@ -1,4 +1,8 @@
 <script setup lang="ts">
+const route = useRoute();
+const { siteUrl } = useRuntimeConfig().public;
+const url = computed(() => `${siteUrl}${route.path === "/" ? "" : route.path}`);
+
 useSeoMeta({
   title: "Dylen Greenenwald",
   ogTitle: "Dylen Greenenwald",
@@ -9,7 +13,7 @@ useSeoMeta({
   ogImage: "https://greenenwald.com/images/portrait.jpg",
   ogImageAlt: "Portrait of Dylen Greenenwald",
   ogType: "website",
-  ogUrl: "https://greenenwald.com",
+  ogUrl: url,
   twitterCard: "summary",
 });
 </script>

@@ -24,6 +24,12 @@ export default defineNuxtConfig({
         },
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
         { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+        {
+          rel: "alternate",
+          type: "application/rss+xml",
+          title: "Mental Overflow",
+          href: "/blog/rss.xml",
+        },
       ],
     },
     pageTransition: {
@@ -44,6 +50,19 @@ export default defineNuxtConfig({
   },
   routeRules: {
     "/": { prerender: true },
+    "/blog": { prerender: true },
+    "/blog/**": { prerender: true },
+  },
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ["/sitemap.xml", "/blog/rss.xml"],
+    },
+  },
+  runtimeConfig: {
+    public: {
+      siteUrl: "https://greenenwald.com",
+    },
   },
   modules: [
     "@nuxt/ui",
