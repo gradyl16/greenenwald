@@ -9,3 +9,9 @@
     <slot />
   </div>
 </template>
+
+<script setup lang="ts">
+const nuxtApp = useNuxtApp();
+
+onMounted(() => nuxtApp.callHook("page:transition:finish"));
+</script>
