@@ -7,7 +7,7 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
+    "postinstall": "nuxt prepare && simple-git-hooks",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "typecheck": "nuxi typecheck",
@@ -24,6 +24,7 @@
     "@nuxthub/core": "0.9.0",
     "baseline-browser-mapping": "^2.9.18",
     "caniuse-lite": "^1.0.30001766",
+    "node-gyp": "^13.2.0",
     "nuxt": "^4.3.1",
     "remark-gfm": "^4.0.1",
     "remark-typography": "^0.6.24"
@@ -35,9 +36,17 @@
     "@iconify-json/vscode-icons": "^1.2.23",
     "@nuxt/eslint": "^1.4.1",
     "eslint": "^9.29.0",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.8.1",
+    "simple-git-hooks": "^2.14.0",
     "typescript": "^5.8.3",
     "vue-tsc": "^3.3.14",
     "wrangler": "4.69.0"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "bunx lint-staged"
+  },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown"
   }
 }
