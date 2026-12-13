@@ -1,7 +1,19 @@
 export default defineNuxtConfig({
   app: {
     head: {
-      htmlAttrs: { lang: "en", class: "frappe" },
+      htmlAttrs: { lang: "en" },
+      script: [
+        {
+          tagPosition: "head",
+          innerHTML: `{
+            const dark = localStorage.getItem("theme") !== "light";
+            document.documentElement.classList.add(
+              dark ? "dark" : "light",
+              dark ? "frappe" : "latte",
+            );
+          }`,
+        },
+      ],
       link: [
         {
           rel: "preload",
@@ -45,7 +57,7 @@ export default defineNuxtConfig({
     build: {
       markdown: {
         highlight: {
-          theme: "catppuccin-frappe",
+          theme: { default: "catppuccin-latte", dark: "catppuccin-frappe" },
           langs: [
             "bash",
             "shell",
@@ -74,6 +86,7 @@ export default defineNuxtConfig({
   },
   ui: {
     fonts: false,
+    colorMode: false,
   },
   css: ["~/assets/css/main.css"],
   future: {

@@ -39,9 +39,7 @@ const toggle = async () => {
 
   const root = document.documentElement;
   root.classList.add("theme-switching");
-  // const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // if ("startViewTransition" in document && !reduce) {
   if ("startViewTransition" in document) {
     await document.startViewTransition(() => apply(isDark.value)).finished;
   } else {
