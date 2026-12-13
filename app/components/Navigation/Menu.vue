@@ -1,28 +1,46 @@
 <template>
-  <BaseContainer class="!p-2 mt-2">
-    <!-- Keyed on the path so the menu fades when the page changes, not when
-         jumping between #anchors. The old menu keeps its items while it
-         fades out. -->
-    <Transition name="fade" mode="out-in">
-      <nav
-        :key="route.path"
-        :class="[
-          'flex flex-col sm:flex-row sm:mx-4',
-          intraItems ? 'justify-between' : 'justify-center',
-        ]"
-      >
-        <NavigationSection v-if="intraItems" :items="intraItems" />
-        <NavigationSection :items="interItems" />
-      </nav>
-    </Transition>
-  </BaseContainer>
+  <Transition name="fade" mode="out-in">
+    <BaseContainer :key="route.path" class="!p-2 mt-2">
+      <div class="flex items-center justify-between gap-2">
+        <nav aria-label="Main">
+          <ul class="flex flex-wrap items-center">
+            <li v-for="item in items" :key="item.to">
+              <NavigationItem :item="item" :active="isActive(item)" />
+            </li>
+          </ul>
+        </nav>
+        <div class="flex items-center">
+          <PageThemeToggle />
+        </div>
+      </div>
+    </BaseContainer>
+  </Transition>
 </template>
 
 <script setup lang="ts">
-defineProps<{
-  intraItems?: MenuItem[];
-  interItems: MenuItem[];
-}>();
-
 const route = useRoute();
+
+const items: MenuItem[] = [
+  { label: "Home", icon: "uil:home", iconClass: "text-ctp-pink", to: "/" },
+  {
+    label: "Blog",
+    icon: "uil:laptop",
+    iconClass: "text-ctp-blue",
+    to: "/blog",
+  },
+  {
+    label: "CV",
+    icon: "uil:file-alt",
+    iconClass: "text-ctp-teal",
+    to: "/Greenenwald_CV_2026.pdf",
+    target: "_blank",
+    external: true,
+  },
+];
+
+const isBlog = computed(() => route.path.startsWith("/blog"));
+
+const isActive = (item: MenuItem) =>
+  !item.external &&
+  (item.to === "/" ? route.path === "/" : route.path.startsWith(item.to));
 </script>

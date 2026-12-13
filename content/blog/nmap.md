@@ -2,9 +2,8 @@
 title: Network Enumeration with Nmap
 description: Learn how to use the popular network scanning tool, Nmap. Walk through a Hack the Box Academy module with me to learn the basics.
 date: "2025-06-21"
+tags: [networking, tools, ctf]
 ---
-
-# Network Enumeration with Nmap
 
 This document organizes my notes for the HTB academy module entitled "Network Enumeration with Nmap".
 

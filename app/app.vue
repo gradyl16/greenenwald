@@ -52,4 +52,32 @@ useSeoMeta({
   opacity: 0;
   filter: blur(1rem);
 }
+
+.app-leave {
+  opacity: 0;
+  filter: blur(1rem);
+  transition:
+    opacity 0.3s,
+    filter 0.3s;
+}
+.app-enter {
+  animation: app-enter 0.3s;
+}
+@keyframes app-enter {
+  from {
+    opacity: 0;
+    filter: blur(1rem);
+  }
+}
+
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
 </style>
