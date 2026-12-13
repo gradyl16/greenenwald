@@ -15,6 +15,7 @@ export default defineAppConfig({
     },
     accordion: {
       slots: {
+        label: "flex flex-1 items-baseline justify-between gap-3",
         trigger:
           "text-base sm:text-xl text-ctp-text transition-colors duration-300 hover:text-ctp-lavender",
         body: "text-sm sm:text-base text-ctp-subtext0",
