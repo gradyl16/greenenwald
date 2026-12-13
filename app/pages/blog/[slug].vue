@@ -25,6 +25,7 @@
         </div>
       </BaseContainer>
     </ProseSection>
+    <BlogMorePosts :current="route.path" />
   </div>
 </template>
 
