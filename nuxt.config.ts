@@ -56,6 +56,7 @@ export default defineNuxtConfig({
   content: {
     build: {
       markdown: {
+        toc: { depth: 3, searchDepth: 3 },
         highlight: {
           theme: { default: "catppuccin-latte", dark: "catppuccin-frappe" },
           langs: [
