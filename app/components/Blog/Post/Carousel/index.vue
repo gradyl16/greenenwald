@@ -58,8 +58,6 @@ const scroll = (dir: -1 | 1) => {
   el.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: "smooth" });
 };
 
-// Leaving cards are taken out of the layout so the others can slide into place.
-// Their boxes are measured up front, since pinning one card moves the rest.
 let boxes = new Map<Element, Partial<CSSStyleDeclaration>>();
 let height = 0;
 

@@ -1,6 +1,5 @@
 import { execFileSync } from "node:child_process";
 
-// Date of the last commit to a post, if it was edited after being published
 const lastEdited = (path: string, published: string) => {
   try {
     const dates = execFileSync(
@@ -131,7 +130,6 @@ export default defineNuxtConfig({
     fallbackToApi: false,
     clientBundle: {
       scan: true,
-      // used inside Nuxt UI, so the scan of app/ misses them
       icons: [
         "lucide:arrow-down",
         "lucide:arrow-up",
