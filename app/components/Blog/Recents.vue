@@ -1,8 +1,11 @@
 <template>
   <BaseSection title="Recent">
+    <template #actions>
+      <BlogPostCarouselControls :carousel="carousel" />
+    </template>
     <template v-if="filtered.length">
       <BlogTagFilter v-model="selected" :tags="tags" class="mb-5" />
-      <BlogPostGrid :posts="filtered" wide />
+      <BlogPostCarousel ref="carousel" :posts="filtered" />
     </template>
     <ProseP v-else>No posts yet. Check back soon!</ProseP>
   </BaseSection>
@@ -13,6 +16,8 @@ const route = useRoute();
 const router = useRouter();
 
 const { data: posts } = await usePostList();
+
+const carousel = useTemplateRef("carousel");
 
 const mounted = ref(false);
 onMounted(() => (mounted.value = true));
