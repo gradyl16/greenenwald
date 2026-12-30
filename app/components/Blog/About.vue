@@ -22,7 +22,7 @@
       </li>
     </ProseUl>
     <ProseP>
-      I try to explain things from the ground up, so you don't need a security
+      I try to explain things in simple terms, so you don't need a security
       background to follow along. If I got something wrong, please tell me! To
       hear about new posts, subscribe to the
       <ProseA href="/blog/rss.xml">RSS feed</ProseA>.
@@ -61,7 +61,7 @@ const topics: { label: string; text: string; tag?: string }[] = [
   },
   {
     label: "Sleight of hand",
-    text: "social engineering with a deck of cards",
+    text: "made ya look!",
   },
 ];
 
