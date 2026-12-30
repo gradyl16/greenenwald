@@ -1,16 +1,7 @@
 <template>
   <BaseCard>
     <BaseCardTitle as="h4" :to="pub.pdf">{{ pub.title }}</BaseCardTitle>
-    <p class="mt-2 text-ctp-subtext1">
-      <template v-for="author in authors" :key="author.name">
-        <span
-          :class="{
-            'underline text-ctp-text': author.name === SELF,
-          }"
-          >{{ author.name }}</span
-        >{{ author.sep }}
-      </template>
-    </p>
+    <PublicationAuthors :authors="pub.authors" class="mt-2" />
     <p class="text-ctp-subtext0">
       <span v-if="!pub.published" class="italic opacity-80">(To appear) </span>
       In the Proceedings of the
@@ -39,19 +30,13 @@
         </span>
       </li>
     </ul>
-    <p
-      v-if="pub.award"
-      class="mt-3 w-fit rounded-2xl sm:rounded-full bg-linear-120 from-ctp-yellow/25 to-ctp-peach/25 text-ctp-text dark:from-ctp-yellow dark:to-ctp-peach dark:text-ctp-crust px-3 py-1 text-xs sm:text-sm font-semibold flex items-center gap-2"
-    >
+    <PublicationAward v-if="pub.award" class="mt-3">
       {{ pub.award.title }}
-      <Icon name="uil:trophy" size="1em" mode="svg" />
-    </p>
+    </PublicationAward>
   </BaseCard>
 </template>
 
 <script setup lang="ts">
-const SELF = "Dylen Greenenwald";
-
 const props = defineProps<{ pub: Publication }>();
 
 const { copied, copy } = useCopy();
@@ -65,15 +50,4 @@ const links = computed(() =>
 );
 
 const bibtex = computed(() => props.pub.bibtex ?? toBibtex(props.pub));
-
-const authors = computed(() => {
-  const list = props.pub.authors;
-  const n = list.length;
-  return list.map((name, i) => {
-    let sep = "";
-    if (i < n - 2) sep = ", ";
-    else if (i === n - 2) sep = n === 2 ? " and " : ", and ";
-    return { name, sep };
-  });
-});
 </script>
