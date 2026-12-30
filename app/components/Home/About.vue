@@ -7,13 +7,8 @@
           Welcome, visitor! I am a Ph.D. candidate in Computer Science at the
           University of Illinois Urbana-Champaign, advised by Professor
 
-          <NuxtLink
-            class="text-ctp-blue underline hover:text-ctp-sky transition-colors"
-            to="https://nikita-phd.pages.dev"
-            target="_blank"
-            rel="noopener"
-            external
-            >Nikita Borisov</NuxtLink
+          <ProseA href="https://nikita-phd.pages.dev" underline
+            >Nikita Borisov</ProseA
           >. My research lies at the intersection of web privacy and systems
           engineering. I focus on studying the online advertising ecosystem's
           effect on user privacy. A core ideal of mine is that my work has

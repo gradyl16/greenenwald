@@ -1,19 +1,16 @@
 <template>
-  <NuxtLink
-    :href="href"
-    :target="isExternal ? '_blank' : target"
-    :rel="isExternal ? 'noopener noreferrer' : undefined"
-    class="text-ctp-blue hover:text-ctp-sky hover:underline transition-colors"
+  <BaseLink
+    :to="href ?? ''"
+    :target="target"
+    :class="[
+      'text-ctp-blue transition-colors hover:text-ctp-sky',
+      underline ? 'underline' : 'hover:underline',
+    ]"
   >
     <slot />
-  </NuxtLink>
+  </BaseLink>
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
-  href?: string;
-  target?: string;
-}>();
-
-const isExternal = computed(() => /^(https?:)?\/\//.test(props.href ?? ""));
+defineProps<{ href?: string; target?: string; underline?: boolean }>();
 </script>

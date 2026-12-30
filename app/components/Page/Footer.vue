@@ -1,19 +1,32 @@
 <template>
-  <footer class="bg-ctp-crust border-t border-ctp-surface0 bottom-0">
-    <nav
-      aria-label="Footer"
-      class="grid grid-flow-col gap-4 justify-center p-4"
-    >
-      <CustomLink
-        v-for="item in internalLinks"
-        :key="item.to"
-        :item="item"
-        :class="route.path === item.to ? 'text-ctp-mauve' : 'text-ctp-overlay1'"
-      />
+  <footer class="border-t border-ctp-surface0 bg-ctp-crust">
+    <nav aria-label="Footer" class="flex justify-center gap-4 p-4">
+      <BaseLink
+        v-for="link in pages"
+        :key="link.to"
+        :to="link.to"
+        :class="[
+          'transition hover:underline',
+          route.path === link.to
+            ? 'text-ctp-mauve'
+            : 'text-ctp-overlay1 hover:text-ctp-text',
+        ]"
+      >
+        {{ link.label }}
+      </BaseLink>
     </nav>
-
     <nav aria-label="Social" class="flex justify-center gap-4 p-4">
-      <CustomLink v-for="item in externalLinks" :key="item.to" :item="item" />
+      <PageSocialLink
+        to="https://github.com/gradyl16"
+        label="GitHub"
+        icon="uil:github"
+      />
+      <PageSocialLink
+        to="https://www.linkedin.com/in/dylen-greenenwald-a677441a1"
+        label="LinkedIn"
+        icon="uil:linkedin"
+        alt
+      />
     </nav>
   </footer>
 </template>
@@ -21,34 +34,8 @@
 <script setup lang="ts">
 const route = useRoute();
 
-const internalLinks: LinkItem[] = [
-  { label: "Home", to: "/", class: "hover:text-ctp-text" },
-  { label: "Blog", to: "/blog", class: "hover:text-ctp-text" },
-];
-const externalLinks: LinkItem[] = [
-  {
-    to: "https://github.com/gradyl16",
-    ariaLabel: "GitHub",
-    target: "_blank",
-    external: true,
-    icon: {
-      name: "uil:github",
-      size: "3em",
-      mode: "svg",
-      class: "text-ctp-mauve hover:text-ctp-pink transition-colors",
-    },
-  },
-  {
-    to: "https://www.linkedin.com/in/dylen-greenenwald-a677441a1",
-    ariaLabel: "LinkedIn",
-    target: "_blank",
-    external: true,
-    icon: {
-      name: "uil:linkedin",
-      size: "3em",
-      mode: "svg",
-      class: "text-ctp-blue hover:text-ctp-sky transition-colors",
-    },
-  },
+const pages = [
+  { label: "Home", to: "/" },
+  { label: "Blog", to: "/blog" },
 ];
 </script>

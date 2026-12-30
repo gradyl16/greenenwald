@@ -31,15 +31,7 @@
     <p class="text-ctp-subtext0">
       <span v-if="!pub.published" class="italic opacity-80">(To appear) </span>
       In the Proceedings of the
-      <NuxtLink
-        class="text-ctp-blue underline hover:text-ctp-sky transition-colors"
-        :to="pub.venue.url"
-        target="_blank"
-        rel="noopener"
-        external
-      >
-        {{ pub.venue.name }}
-      </NuxtLink>
+      <ProseA :href="pub.venue.url" underline>{{ pub.venue.name }}</ProseA>
     </p>
     <p class="mt-1 text-xs sm:text-sm text-ctp-overlay1">
       {{ pub.venue.date }}, {{ pub.venue.loc }}
