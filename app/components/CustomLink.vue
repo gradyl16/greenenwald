@@ -4,7 +4,7 @@
     :target="item.target"
     :external="item.external"
     :aria-label="item.ariaLabel"
-    :class="[item.class, 'hover:underline transition duration-300']"
+    :class="[item.class, 'hover:underline transition']"
   >
     <span v-if="item.label">{{ item.label }}</span>
     <Icon

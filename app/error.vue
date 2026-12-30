@@ -20,14 +20,14 @@
         <div class="mt-4 flex flex-wrap justify-center gap-3">
           <button
             type="button"
-            class="rounded-full bg-ctp-mauve px-5 py-2 font-semibold text-ctp-base transition-all duration-300 hover:brightness-110"
+            class="rounded-full bg-ctp-mauve px-5 py-2 font-semibold text-ctp-base transition-all hover:brightness-110"
             @click="navigateTo('/')"
           >
             Back Home
           </button>
           <button
             type="button"
-            class="rounded-full border border-ctp-surface1 px-5 py-2 font-semibold text-ctp-subtext1 transition-colors duration-300 hover:bg-ctp-surface0 hover:text-ctp-text"
+            class="rounded-full border border-ctp-surface1 px-5 py-2 font-semibold text-ctp-subtext1 transition-colors hover:bg-ctp-surface0 hover:text-ctp-text"
             @click="navigateTo('/blog')"
           >
             Read the Blog

@@ -16,7 +16,7 @@
       <li v-for="tag in post.tags" :key="tag">
         <NuxtLink
           :to="{ path: '/blog', query: { tag } }"
-          class="block rounded-full bg-ctp-surface0 px-2.5 py-0.5 text-xs text-ctp-subtext1 transition-colors duration-300 hover:bg-ctp-surface1 hover:text-ctp-text"
+          class="block rounded-full bg-ctp-surface0 px-2.5 py-0.5 text-xs text-ctp-subtext1 transition-colors hover:bg-ctp-surface1 hover:text-ctp-text"
         >
           #{{ tag }}
         </NuxtLink>

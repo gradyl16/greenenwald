@@ -18,7 +18,7 @@
         :id="foldId"
         :inert="!expanded"
         :class="[
-          'grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none',
+          'grid transition-[grid-template-rows] ease-out motion-reduce:transition-none',
           expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
         ]"
       >
@@ -41,12 +41,12 @@
         type="button"
         :aria-expanded="expanded"
         :aria-controls="foldId"
-        class="flex w-full items-center border-t border-ctp-surface0 py-3.5 text-ctp-subtext0 transition-colors duration-300 hover:text-ctp-lavender"
+        class="flex w-full items-center border-t border-ctp-surface0 py-3.5 text-ctp-subtext0 transition-colors hover:text-ctp-lavender"
         @click="expanded = !expanded"
       >
         <span
           :class="[
-            'flex -space-x-2 overflow-hidden transition-all duration-300',
+            'flex -space-x-2 overflow-hidden transition-all',
             expanded ? 'max-w-0 opacity-0' : 'me-3 max-w-40',
           ]"
           aria-hidden="true"
@@ -65,7 +65,7 @@
         <Icon
           name="lucide:chevron-down"
           :class="[
-            'ms-auto size-5 transition-transform duration-300',
+            'ms-auto size-5 transition-transform',
             expanded && 'rotate-180',
           ]"
           aria-hidden="true"

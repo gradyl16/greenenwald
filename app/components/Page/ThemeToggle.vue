@@ -4,7 +4,7 @@
       type="button"
       :aria-label="`Switch to ${isDark ? 'light' : 'dark'} theme`"
       :title="`Switch to ${isDark ? 'light' : 'dark'} theme`"
-      class="flex items-center p-2 sm:mx-2 rounded-xl text-ctp-subtext1 hover:text-ctp-text hover:bg-ctp-surface0 transition-all duration-300"
+      class="flex items-center p-2 sm:mx-2 rounded-xl text-ctp-subtext1 hover:text-ctp-text hover:bg-ctp-surface0 transition-all"
       @click="toggle"
     >
       <Icon

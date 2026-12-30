@@ -10,7 +10,7 @@
       class="group inline-block no-underline"
     >
       <ProseH4
-        class="!my-0 max-sm:!text-[0.9375rem] !text-ctp-mauve transition-colors duration-300"
+        class="!my-0 max-sm:!text-[0.9375rem] !text-ctp-mauve transition-colors"
         :class="{ 'group-hover:!text-ctp-pink': pub.pdf }"
       >
         {{ pub.title }}
@@ -32,7 +32,7 @@
       <span v-if="!pub.published" class="italic opacity-80">(To appear) </span>
       In the Proceedings of the
       <NuxtLink
-        class="text-ctp-blue underline hover:text-ctp-sky transition-colors duration-300"
+        class="text-ctp-blue underline hover:text-ctp-sky transition-colors"
         :to="pub.venue.url"
         target="_blank"
         rel="noopener"
@@ -90,7 +90,7 @@ const props = defineProps<{
 }>();
 
 const BUTTON =
-  "flex items-center gap-1.5 rounded-full border border-ctp-surface1 px-3 py-1 text-ctp-subtext1 transition-colors duration-300 hover:border-ctp-mauve/60 hover:bg-ctp-surface0 hover:text-ctp-text";
+  "flex items-center gap-1.5 rounded-full border border-ctp-surface1 px-3 py-1 text-ctp-subtext1 transition-colors hover:border-ctp-mauve/60 hover:bg-ctp-surface0 hover:text-ctp-text";
 
 const links = computed(() =>
   [

@@ -10,7 +10,7 @@
         Contents
         <Icon
           name="lucide:chevron-down"
-          class="size-4 text-ctp-overlay1 transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
+          class="size-4 text-ctp-overlay1 transition-transform group-open:rotate-180 motion-reduce:transition-none"
         />
       </summary>
       <BlogTocList :links="links" class="px-4 pb-4" />

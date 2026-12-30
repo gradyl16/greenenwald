@@ -3,7 +3,7 @@
     type="button"
     aria-label="Search posts"
     aria-keyshortcuts="Meta+K Control+K"
-    class="flex items-center gap-1.5 sm:gap-2 p-2 sm:mx-2 rounded-xl text-ctp-subtext1 hover:text-ctp-text hover:bg-ctp-surface0 transition-all duration-300"
+    class="flex items-center gap-1.5 sm:gap-2 p-2 sm:mx-2 rounded-xl text-ctp-subtext1 hover:text-ctp-text hover:bg-ctp-surface0 transition-all"
     @click="open = true"
   >
     <Icon name="uil:search" class="w-5 h-5 text-ctp-yellow" />

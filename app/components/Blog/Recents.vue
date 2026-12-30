@@ -12,7 +12,7 @@
       type="button"
       :aria-pressed="selected === option"
       :class="[
-        'rounded-full px-3 py-1 text-xs transition-colors duration-300',
+        'rounded-full px-3 py-1 text-xs transition-colors',
         selected === option
           ? 'bg-ctp-mauve text-ctp-base'
           : 'bg-ctp-surface0 text-ctp-subtext1 hover:bg-ctp-surface1 hover:text-ctp-text',

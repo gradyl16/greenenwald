@@ -7,14 +7,14 @@
     <NuxtLink
       v-if="older"
       :to="older.path"
-      class="group rounded-xl border border-ctp-surface0 p-4 transition-colors duration-300 hover:border-ctp-mauve/60 hover:bg-ctp-surface0/40"
+      class="group rounded-xl border border-ctp-surface0 p-4 transition-colors hover:border-ctp-mauve/60 hover:bg-ctp-surface0/40"
     >
       <span class="flex items-center gap-1 text-xs text-ctp-overlay1">
         <Icon name="lucide:arrow-left" class="size-3.5" />
         Older
       </span>
       <span
-        class="mt-1 block font-semibold text-ctp-mauve transition-colors duration-300 group-hover:text-ctp-pink"
+        class="mt-1 block font-semibold text-ctp-mauve transition-colors group-hover:text-ctp-pink"
       >
         {{ older.title }}
       </span>
@@ -22,7 +22,7 @@
     <NuxtLink
       v-if="newer"
       :to="newer.path"
-      class="group rounded-xl border border-ctp-surface0 p-4 text-end transition-colors duration-300 hover:border-ctp-mauve/60 hover:bg-ctp-surface0/40 sm:col-start-2"
+      class="group rounded-xl border border-ctp-surface0 p-4 text-end transition-colors hover:border-ctp-mauve/60 hover:bg-ctp-surface0/40 sm:col-start-2"
     >
       <span
         class="flex items-center justify-end gap-1 text-xs text-ctp-overlay1"
@@ -31,7 +31,7 @@
         <Icon name="lucide:arrow-right" class="size-3.5" />
       </span>
       <span
-        class="mt-1 block font-semibold text-ctp-mauve transition-colors duration-300 group-hover:text-ctp-pink"
+        class="mt-1 block font-semibold text-ctp-mauve transition-colors group-hover:text-ctp-pink"
       >
         {{ newer.title }}
       </span>

@@ -35,8 +35,7 @@ const externalLinks: LinkItem[] = [
       name: "uil:github",
       size: "3em",
       mode: "svg",
-      class:
-        "text-ctp-mauve hover:text-ctp-pink transition-colors duration-300",
+      class: "text-ctp-mauve hover:text-ctp-pink transition-colors",
     },
   },
   {
@@ -48,7 +47,7 @@ const externalLinks: LinkItem[] = [
       name: "uil:linkedin",
       size: "3em",
       mode: "svg",
-      class: "text-ctp-blue hover:text-ctp-sky transition-colors duration-300",
+      class: "text-ctp-blue hover:text-ctp-sky transition-colors",
     },
   },
 ];

@@ -29,6 +29,7 @@
 @theme static {
   --font-sans: "Proxima Nova", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --default-transition-duration: 300ms;
 }
 
 @layer base {

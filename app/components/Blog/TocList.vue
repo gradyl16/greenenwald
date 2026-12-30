@@ -5,7 +5,7 @@
         :href="`#${link.id}`"
         :aria-current="active === link.id ? 'location' : undefined"
         :class="[
-          'block border-s-2 ps-3 transition-colors duration-300 hover:text-ctp-text',
+          'block border-s-2 ps-3 transition-colors hover:text-ctp-text',
           active === link.id
             ? 'border-ctp-mauve text-ctp-mauve'
             : 'border-transparent text-ctp-subtext0',
