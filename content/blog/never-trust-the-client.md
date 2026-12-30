@@ -63,6 +63,16 @@ Session cookies deserve a few attributes every time:
 
 That last one is the main defense against **cross-site request forgery**, where a malicious page tricks your browser into sending an authenticated request to another site. With `SameSite=Lax`, cross-site `POST` requests arrive without the cookie. It's also why state-changing actions should never happen on a `GET`.
 
+### The Cross-Site Reading Dilemma
+
+What happens if you allow a website to read the responses of cross-site requests in JavaScript? Perhaps you may wish to take a minute and ponder this before reading on.
+
+Let's think about this with a simple example. Alice has an account with Bob's Big Bank, which obviously contains sensitive financial information. Assuming a threat model wherein a user is visiting a malicious website, the attacker may trigger a cross-site request that may have her session cookie(s) attached. Since the request appears as authenticated, Bob's Big Bank forks over the response with no qualms. This enables our adversary to exfiltrate transaction history, balances, account numbers, and more.
+
+Okay, so we don't want that. The first line of defense against this is the **Same-Origin Policy (SOP)**. This mechanism disallows JavaScript from reading the responses of cross-site requests, thwarting any exfiltration attempts by a third party. Yay! We've solved a scary problem. However, no solution is perfect: what if a site needs to access a third party resource that it trusts?
+
+This is where **Cross-Origin Resource Sharing (CORS)** comes in. By setting a few headers, a website can request to read third party content. The trick is that the resource owner sets a policy that defines which sites are authorized to access their desired resources. While CORS is not a new mechanism by any stretch of the meaning, there are still many Web servers that are not "CORS-aware".
+
 ## Check Authorization on Every Request
 
 Authentication answers "who are you?" Authorization answers "are you allowed to do _this_?" A surprising number of breaches come from getting the second one wrong.
