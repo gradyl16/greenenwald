@@ -2,9 +2,10 @@
   <NuxtPicture
     src="/images/portrait.webp"
     alt="Portrait of Dylen Greenenwald"
-    sizes="144px sm:160px"
+    sizes="128px sm:160px"
     :img-attrs="{
-      class: 'portrait aspect-2/3 w-36 rounded-3xl object-cover sm:w-40',
+      class:
+        'portrait size-32 rounded-full object-cover object-top sm:h-60 sm:w-40 sm:rounded-3xl',
     }"
   />
 </template>

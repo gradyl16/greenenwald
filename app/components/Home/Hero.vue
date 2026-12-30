@@ -1,7 +1,7 @@
 <template>
   <BaseContainer class="hero">
-    <div class="hero-layout">
-      <PagePortrait class="hero-portrait hero-item shrink-0" />
+    <div class="hero-layout flex flex-col items-center gap-6">
+      <PagePortrait class="hero-portrait hero-item shrink-0 sm:hidden" />
       <div class="hero-text flex flex-col items-center gap-3 text-center">
         <ProseH1 class="hero-item">Dylen Greenenwald</ProseH1>
         <div class="hero-tagline space-y-3">
@@ -60,7 +60,6 @@ onUnmounted(() =>
   background-color: transparent;
   border-color: transparent;
 }
-.hero-portrait,
 .hero-tagline,
 .hero-actions {
   display: none;
@@ -70,12 +69,6 @@ onUnmounted(() =>
 }
 :is(.intro, .intro-out) .about-portrait {
   visibility: hidden;
-}
-.intro .hero-layout {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
 }
 @media (width >= 64rem) {
   .intro .hero-layout {
@@ -96,6 +89,9 @@ onUnmounted(() =>
 
 .intro .hero-item {
   animation: hero-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.intro .hero-portrait {
+  animation-delay: 0.4s;
 }
 .intro h1.hero-item {
   animation-delay: 0.2s;

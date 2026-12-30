@@ -19,14 +19,19 @@ export const INTRO_SCRIPT = `{
     const shift = (from, to) =>
       \`translate(\${from.left - to.left}px, \${from.top - to.top}px) scale(\${from.width / to.width})\`;
 
-    const text = all(".hero-text > .hero-item").map(snapshot);
+    const visible = (el) => el?.getClientRects().length > 0;
+
+    const items = all(".hero-portrait, .hero-text > .hero-item").map(snapshot);
     const page = all("main > :not(.hero), footer").map(snapshot);
     const photo = document.querySelector(".hero-portrait img");
     const target = document.querySelector(".about-portrait img");
-    const start = photo && snapshot(photo);
+    const start = photo && {
+      ...snapshot(photo.closest(".hero-portrait")),
+      rect: photo.getBoundingClientRect(),
+    };
     root.classList.remove("intro");
 
-    text.forEach(({ el, opacity, filter, rect }) =>
+    items.filter(({ el }) => visible(el)).forEach(({ el, opacity, filter, rect }) =>
       el.animate(
         [
           {
@@ -42,7 +47,7 @@ export const INTRO_SCRIPT = `{
     );
 
     let flying;
-    if (photo && target) {
+    if (photo && visible(target)) {
       const end = target.getBoundingClientRect();
       flying = photo.cloneNode();
       flying.alt = "";
@@ -59,6 +64,7 @@ export const INTRO_SCRIPT = `{
         [
           {
             opacity: start.opacity,
+            filter: start.filter,
             transform: shift(start.rect, end),
           },
           {},

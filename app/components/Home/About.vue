@@ -1,9 +1,7 @@
 <template>
   <BaseSection title="About">
-    <div
-      class="flex flex-col items-center gap-6 sm:flex-row-reverse sm:items-start lg:gap-8"
-    >
-      <PagePortrait class="about-portrait shrink-0" />
+    <div class="sm:flex sm:flex-row-reverse sm:items-start sm:gap-6 lg:gap-8">
+      <PagePortrait class="about-portrait hidden shrink-0 sm:block" />
       <div>
         <ProseP>
           Welcome, visitor! I am a Ph.D. candidate in the Siebel School of
