@@ -1,29 +1,25 @@
 <template>
   <BaseContainer class="hero">
-    <div
-      class="flex flex-col items-center gap-6 text-center sm:flex-row-reverse sm:justify-center sm:gap-16 lg:gap-20 sm:p-4 sm:text-start"
-    >
-      <PagePortrait class="hero-item shrink-0" />
-      <div class="flex flex-col items-center gap-3 sm:items-start">
+    <div class="hero-layout">
+      <PagePortrait class="hero-portrait hero-item shrink-0" />
+      <div class="hero-text flex flex-col items-center gap-3 text-center">
         <ProseH1 class="hero-item">Dylen Greenenwald</ProseH1>
-        <p class="hero-item text-lg text-balance text-ctp-text sm:text-2xl">
-          Advertisers follow you. I follow them back.
-        </p>
-        <p class="hero-item text-ctp-subtext0">
-          Ph.D. candidate in computer science at UIUC
-        </p>
+        <div class="hero-tagline space-y-3">
+          <p class="hero-item text-lg text-balance text-ctp-text sm:text-2xl">
+            Advertisers follow you. I follow them back.
+          </p>
+          <p class="hero-item text-ctp-subtext0">
+            Ph.D. candidate in computer science at UIUC
+          </p>
+        </div>
         <p class="hero-item flex items-center gap-1.5 text-ctp-subtext1">
           <Icon name="uil:envelope" class="size-4" />
           dgree21 [at] illinois [dot] edu
         </p>
         <div class="hero-actions">
-          <div class="min-h-0">
-            <div
-              class="hero-item flex justify-center gap-4 pt-6 sm:justify-start"
-            >
-              <BaseButton to="/blog" variant="solid">Read the Blog</BaseButton>
-              <BaseButton :to="CV_URL" icon="uil:file-alt">CV</BaseButton>
-            </div>
+          <div class="hero-item flex gap-4 pt-3">
+            <BaseButton to="/blog" variant="solid">Read the Blog</BaseButton>
+            <BaseButton :to="CV_URL" icon="uil:file-alt">CV</BaseButton>
           </div>
         </div>
       </div>
@@ -33,6 +29,10 @@
 
 <script setup lang="ts">
 if (import.meta.server) useHead({ script: [{ innerHTML: INTRO_SCRIPT }] });
+
+onUnmounted(() =>
+  document.documentElement.classList.remove("intro", "intro-out"),
+);
 </script>
 
 <style>
@@ -40,6 +40,8 @@ if (import.meta.server) useHead({ script: [{ innerHTML: INTRO_SCRIPT }] });
 .intro-out {
   overflow: hidden;
   scrollbar-gutter: stable;
+  background-color: var(--color-ctp-base);
+  transition: background-color 0.9s;
 }
 .intro {
   background-color: color-mix(
@@ -47,11 +49,6 @@ if (import.meta.server) useHead({ script: [{ innerHTML: INTRO_SCRIPT }] });
     var(--color-ctp-crust) 60%,
     var(--color-ctp-base)
   );
-}
-.intro-out {
-  --wait: 0.25s;
-  background-color: var(--color-ctp-base);
-  transition: background-color 0.9s var(--wait);
 }
 
 :is(.intro, .intro-out) .hero {
@@ -63,12 +60,33 @@ if (import.meta.server) useHead({ script: [{ innerHTML: INTRO_SCRIPT }] });
   background-color: transparent;
   border-color: transparent;
 }
-.intro-out .hero {
-  transition:
-    translate 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--wait),
-    scale 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--wait),
-    background-color 0.4s calc(var(--wait) + 0.5s),
-    border-color 0.4s calc(var(--wait) + 0.5s);
+.hero-portrait,
+.hero-tagline,
+.hero-actions {
+  display: none;
+}
+.intro :is(.hero-portrait, .hero-tagline, .hero-actions) {
+  display: block;
+}
+:is(.intro, .intro-out) .about-portrait {
+  visibility: hidden;
+}
+.intro .hero-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+@media (width >= 64rem) {
+  .intro .hero-layout {
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 5rem;
+  }
+  .intro .hero-text {
+    align-items: flex-start;
+    text-align: start;
+  }
 }
 @media (width >= 80rem) {
   .intro .hero {
@@ -76,40 +94,23 @@ if (import.meta.server) useHead({ script: [{ innerHTML: INTRO_SCRIPT }] });
   }
 }
 
-:is(.intro, .intro-out) .hero-item {
+.intro .hero-item {
   animation: hero-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.hero-actions {
-  display: none;
-  margin-top: -0.75rem;
+.intro h1.hero-item {
+  animation-delay: 0.2s;
 }
-.intro .hero-actions {
-  display: grid;
-  grid-template-rows: 1fr;
-}
-.intro-out .hero-actions {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--wait),
-    opacity var(--wait);
-}
-
-.hero-item:nth-child(2) {
+.intro .hero-tagline .hero-item {
   animation-delay: 0.35s;
 }
-.hero-item:nth-child(3) {
+.intro .hero-tagline .hero-item:last-child {
   animation-delay: 0.5s;
 }
-.hero-item:nth-child(4) {
+.intro .hero-text > p.hero-item {
   animation-delay: 0.65s;
 }
-.hero-actions .hero-item {
+.intro .hero-actions .hero-item {
   animation-delay: 0.8s;
-}
-h1.hero-item {
-  animation-delay: 0.2s;
 }
 @keyframes hero-in {
   from {
@@ -123,18 +124,18 @@ h1.hero-item {
 .intro footer {
   filter: blur(1.5rem);
 }
-.intro-out main > :not(.hero),
-.intro-out footer {
-  transition: filter 0.9s var(--wait);
-}
 :is(.intro, .intro-out) main::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 40;
   background-color: color-mix(in srgb, var(--color-ctp-crust) 60%, transparent);
+  transition: opacity 0.9s;
 }
-:is(.intro, .intro-out) main::after {
+.intro-out:not(.intro) main::before {
+  opacity: 0;
+}
+.intro main::after {
   content: "Scroll or click to continue ↓";
   position: fixed;
   inset: auto 0 2rem;
@@ -144,17 +145,17 @@ h1.hero-item {
   animation: hero-in 1.2s 1.4s both;
 }
 @media (pointer: coarse) {
-  :is(.intro, .intro-out) main::after {
+  .intro main::after {
     content: "Swipe or tap to continue ↓";
   }
 }
-.intro-out main::before,
+.intro-out .hero-tagline,
+.intro-out .hero-actions,
 .intro-out main::after {
   opacity: 0;
-  transition: opacity 0.9s var(--wait);
+  transition: opacity 0.25s;
 }
 .intro-out main::after {
   animation: none;
-  transition: opacity var(--wait);
 }
 </style>
