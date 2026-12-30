@@ -7,11 +7,7 @@
     </p>
     <hr class="border-ctp-surface0" />
     <ProseP class="mt-4 text-sm">{{ post.description }}</ProseP>
-    <ul v-if="post.tags?.length" class="mt-auto flex flex-wrap gap-1.5 pt-2">
-      <li v-for="tag in post.tags" :key="tag">
-        <BasePill>#{{ tag }}</BasePill>
-      </li>
-    </ul>
+    <BlogTagList :tags="post.tags" class="mt-auto pt-2" />
   </BaseCard>
 </template>
 

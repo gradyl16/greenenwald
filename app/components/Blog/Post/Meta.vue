@@ -8,17 +8,7 @@
       <span>{{ post.readingTime }} min read</span>
       <BasePill v-if="post.draft" warning>Draft</BasePill>
     </p>
-    <ul
-      v-if="post.tags?.length"
-      class="flex flex-wrap justify-center gap-2"
-      aria-label="Tags"
-    >
-      <li v-for="tag in post.tags" :key="tag">
-        <BasePill :to="`/blog?tag=${encodeURIComponent(tag)}`"
-          >#{{ tag }}</BasePill
-        >
-      </li>
-    </ul>
+    <BlogTagList :tags="post.tags" linked class="justify-center" />
   </div>
 </template>
 

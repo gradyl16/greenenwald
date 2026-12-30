@@ -1,27 +1,8 @@
 <template>
-  <div
-    v-if="tags.length"
-    role="group"
-    aria-label="Filter posts by tag"
-    class="mb-5 flex flex-wrap gap-2"
-  >
-    <BasePill
-      v-for="option in [null, ...tags]"
-      :key="option ?? 'all'"
-      :pressed="selected === option"
-      @click="select(option)"
-    >
-      {{ option ? `#${option}` : "All" }}
-    </BasePill>
-  </div>
-  <ul
-    v-if="filtered.length"
-    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
-  >
-    <li v-for="post in filtered" :key="post.path">
-      <BlogPreview :post="post" />
-    </li>
-  </ul>
+  <template v-if="filtered.length">
+    <BlogTagFilter v-model="selected" :tags="tags" class="mb-5" />
+    <BlogPostGrid :posts="filtered" wide />
+  </template>
   <ProseP v-else>No posts yet. Check back soon!</ProseP>
 </template>
 
@@ -45,11 +26,14 @@ const tags = computed(() => {
   );
 });
 
-const selected = computed(() => {
-  const tag = route.query.tag;
-  return mounted.value && typeof tag === "string" && tags.value.includes(tag)
-    ? tag
-    : null;
+const selected = computed({
+  get: () => {
+    const tag = route.query.tag;
+    return mounted.value && typeof tag === "string" && tags.value.includes(tag)
+      ? tag
+      : null;
+  },
+  set: (tag) => router.replace({ query: tag ? { tag } : {} }),
 });
 
 const filtered = computed(() =>
@@ -57,7 +41,4 @@ const filtered = computed(() =>
     (post) => !selected.value || post.tags?.includes(selected.value),
   ),
 );
-
-const select = (tag: string | null) =>
-  router.replace({ query: tag ? { tag } : {} });
 </script>
