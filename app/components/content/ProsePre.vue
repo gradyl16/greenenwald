@@ -40,7 +40,7 @@
         'absolute top-1 right-2 sm:top-2 flex items-center bg-ctp-surface0 text-xs px-2 py-1 rounded border border-ctp-surface1 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 hover:bg-ctp-surface1 hover:text-ctp-text transition',
         copied ? 'opacity-100 text-ctp-green' : 'opacity-0 text-ctp-subtext1',
       ]"
-      @click="copyToClipboard"
+      @click="copy(code)"
     >
       <Icon v-if="copied" name="uil:check-circle" />
       <Icon v-else name="uil:copy" />
@@ -71,21 +71,7 @@ const props = withDefaults(
   },
 );
 
-const copied = ref(false);
-let copiedTimer: ReturnType<typeof setTimeout> | undefined;
-
-const copyToClipboard = async () => {
-  try {
-    await navigator.clipboard.writeText(props.code);
-    copied.value = true;
-    clearTimeout(copiedTimer);
-    copiedTimer = setTimeout(() => (copied.value = false), 1500);
-  } catch (e) {
-    console.error("Copy failed", e);
-  }
-};
-
-onBeforeUnmount(() => clearTimeout(copiedTimer));
+const { copied, copy } = useCopy();
 
 const isOutput = computed(() => !props.language || props.language === "text");
 

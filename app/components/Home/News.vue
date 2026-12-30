@@ -140,12 +140,6 @@ const items = entries.map((item, i) => ({
 const visible = items.slice(0, VISIBLE);
 const folded = items.slice(VISIBLE);
 
-const formatMonth = (date: string) =>
-  new Date(`${date}-01T00:00:00`).toLocaleDateString("en-US", {
-    month: "short",
-    year: "numeric",
-  });
-
 const expanded = ref(false);
 const foldId = useId();
 </script>

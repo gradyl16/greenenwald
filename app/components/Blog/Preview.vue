@@ -28,12 +28,5 @@
 </template>
 
 <script setup lang="ts">
-import type { BlogCollectionItem } from "@nuxt/content";
-
-defineProps<{
-  post: Pick<
-    BlogCollectionItem,
-    "path" | "title" | "description" | "date" | "tags" | "draft"
-  >;
-}>();
+defineProps<{ post: PostSummary }>();
 </script>

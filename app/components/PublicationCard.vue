@@ -58,7 +58,7 @@
         </NuxtLink>
       </li>
       <li>
-        <button type="button" :class="BUTTON" @click="copyBibtex">
+        <button type="button" :class="BUTTON" @click="copy(bibtex)">
           <Icon
             :name="copied ? 'uil:check-circle' : 'uil:copy'"
             :class="['size-3.5', copied && 'text-ctp-green']"
@@ -100,43 +100,9 @@ const links = computed(() =>
   ].filter((link): link is typeof link & { to: string } => !!link.to),
 );
 
-const bibtex = computed(() => {
-  if (props.pub.bibtex) return props.pub.bibtex;
-  const { title, authors, venue } = props.pub;
-  const lastName = (name: string) => name.split(" ").at(-1)!;
-  const year = new Date(venue.date).getFullYear();
-  const word =
-    title
-      .toLowerCase()
-      .split(/\W+/)
-      .find((w) => w.length > 3 && !["with", "from", "into"].includes(w)) ??
-    "paper";
-  const person = (name: string) => {
-    const parts = name.split(" ");
-    return `${parts.at(-1)}, ${parts.slice(0, -1).join(" ")}`;
-  };
-  const escape = (text: string) => text.replace(/&/g, "\\&");
-  return [
-    `@inproceedings{${lastName(authors[0]!).toLowerCase()}${year}${word},`,
-    `  title     = {${escape(title)}},`,
-    `  author    = {${authors.map(person).join(" and ")}},`,
-    `  booktitle = {${escape(venue.name)}},`,
-    `  year      = {${year}},`,
-    `}`,
-  ].join("\n");
-});
+const bibtex = computed(() => props.pub.bibtex ?? toBibtex(props.pub));
 
-const copied = ref(false);
-let copiedTimer: ReturnType<typeof setTimeout> | undefined;
-
-const copyBibtex = async () => {
-  await navigator.clipboard.writeText(bibtex.value);
-  copied.value = true;
-  clearTimeout(copiedTimer);
-  copiedTimer = setTimeout(() => (copied.value = false), 1500);
-};
-
-onBeforeUnmount(() => clearTimeout(copiedTimer));
+const { copied, copy } = useCopy();
 
 const authors = computed(() => {
   const list = props.pub.authors;
