@@ -7,15 +7,15 @@ export default defineEventHandler(async (event) => {
     .select("path", "date")
     .all();
 
+  const latest = posts
+    .map((p) => p.date)
+    .sort()
+    .at(-1);
+
   const urls = [
     { loc: siteUrl, lastmod: undefined },
-    {
-      loc: `${siteUrl}/blog`,
-      lastmod: posts
-        .map((p) => p.date)
-        .sort()
-        .at(-1),
-    },
+    { loc: `${siteUrl}/blog`, lastmod: latest },
+    { loc: `${siteUrl}/blog/archive`, lastmod: latest },
     ...posts.map((post) => ({
       loc: `${siteUrl}${post.path}`,
       lastmod: post.date,
