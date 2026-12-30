@@ -7,8 +7,8 @@
       'relative gap-4',
       overflows
         ? 'flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]'
-        : 'grid grid-cols-1 content-start sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
-      overflows && !atEnd && 'mask-r-from-92%',
+        : 'grid grid-cols-1 content-start sm:grid-cols-2 lg:grid-cols-3',
+      overflows && (atEnd ? 'mask-l-from-92%' : 'mask-r-from-92%'),
     ]"
     @scroll="update"
     @before-leave="pin"
@@ -19,7 +19,7 @@
       :key="post.path"
       :class="
         overflows &&
-        'shrink-0 snap-start basis-[85%] sm:basis-[calc((100%-1rem)/2.3)] md:basis-[calc((100%-2rem)/3.3)] lg:basis-[calc((100%-3rem)/4.3)]'
+        'shrink-0 snap-start basis-[85%] sm:basis-[calc((100%-1rem)/1.6)] md:basis-[calc((100%-2rem)/2.3)] lg:basis-[calc((100%-3rem)/3.3)]'
       "
     >
       <BlogPreview :post="post" />
@@ -36,7 +36,7 @@ const props = withDefaults(
 const DURATION = 450;
 const EASING = "cubic-bezier(0.65, 0, 0.35, 1)";
 
-const overflows = computed(() => props.posts.length > 4);
+const overflows = computed(() => props.posts.length > 3);
 
 const list = useTemplateRef("list");
 const track = computed(() => list.value?.$el as HTMLElement | undefined);
