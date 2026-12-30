@@ -1,7 +1,7 @@
 <template>
   <BaseContainer class="hero">
     <div
-      class="flex flex-col items-center gap-6 text-center sm:flex-row-reverse sm:justify-center sm:gap-16 sm:p-4 sm:text-start"
+      class="flex flex-col items-center gap-6 text-center sm:flex-row-reverse sm:justify-center sm:gap-16 lg:gap-20 sm:p-4 sm:text-start"
     >
       <PagePortrait class="hero-item shrink-0" />
       <div class="flex flex-col items-center gap-3 sm:items-start">
