@@ -1,1 +1,1 @@
-export const CV_URL = "/Greenenwald_CV_2026.pdf";
+export const CV_URL = "/Greenenwald_CV_Dec26.pdf";
