@@ -4,7 +4,7 @@
     class="group scroll-mt-6 text-ctp-sky sm:text-lg text-base font-semibold my-4"
   >
     <slot />
-    <HeadingAnchor v-if="id" :id="id" />
+    <BaseHeadingAnchor v-if="id" :id="id" />
   </h4>
 </template>
 
