@@ -21,7 +21,6 @@
     "@nuxt/icon": "1.13.0",
     "@nuxt/image": "1.10.0",
     "@nuxt/ui": "^3.1.3",
-    "@nuxthub/core": "0.9.0",
     "baseline-browser-mapping": "^2.9.18",
     "caniuse-lite": "^1.0.30001766",
     "node-gyp": "^13.2.0",

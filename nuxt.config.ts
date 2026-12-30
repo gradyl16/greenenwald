@@ -73,6 +73,7 @@ export default defineNuxtConfig({
     "/blog/**": { prerender: true },
   },
   nitro: {
+    preset: "cloudflare_pages_static",
     prerender: {
       crawlLinks: true,
       routes: ["/sitemap.xml", "/blog/rss.xml"],
@@ -89,7 +90,6 @@ export default defineNuxtConfig({
     "@nuxt/icon",
     "@nuxt/image",
     "@nuxt/content",
-    "@nuxthub/core",
   ],
   content: {
     build: {
@@ -127,8 +127,23 @@ export default defineNuxtConfig({
       );
     },
   },
-  hub: {
-    database: true,
+  icon: {
+    fallbackToApi: false,
+    clientBundle: {
+      scan: true,
+      // used inside Nuxt UI, so the scan of app/ misses them
+      icons: [
+        "lucide:arrow-down",
+        "lucide:arrow-up",
+        "lucide:check",
+        "lucide:chevron-down",
+        "lucide:chevron-right",
+        "lucide:loader-circle",
+        "lucide:refresh-cw",
+        "lucide:search",
+        "lucide:x",
+      ],
+    },
   },
   ui: {
     fonts: false,
