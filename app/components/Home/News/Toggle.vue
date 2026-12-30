@@ -17,7 +17,7 @@
         :key="item.label"
         class="flex size-8 items-center justify-center rounded-full bg-ctp-surface0 ring-2 ring-ctp-mantle"
       >
-        <Icon :name="item.icon" :class="['size-3.5', item.ui.leadingIcon]" />
+        <Icon :name="item.icon" :class="['size-3.5', item.accent]" />
       </span>
     </span>
     <span class="text-base sm:text-lg">
@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ items: (NewsItem & { ui: { leadingIcon?: string } })[] }>();
+defineProps<{ items: AccentedNewsItem[] }>();
 
 const expanded = defineModel<boolean>({ required: true });
 </script>

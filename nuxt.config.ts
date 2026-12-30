@@ -83,13 +83,7 @@ export default defineNuxtConfig({
       siteUrl: "https://greenenwald.com",
     },
   },
-  modules: [
-    "@nuxt/ui",
-    "@nuxt/eslint",
-    "@nuxt/icon",
-    "@nuxt/image",
-    "@nuxt/content",
-  ],
+  modules: ["@nuxt/eslint", "@nuxt/icon", "@nuxt/image", "@nuxt/content"],
   content: {
     build: {
       markdown: {
@@ -130,22 +124,10 @@ export default defineNuxtConfig({
     fallbackToApi: false,
     clientBundle: {
       scan: true,
-      icons: [
-        "lucide:arrow-down",
-        "lucide:arrow-up",
-        "lucide:check",
-        "lucide:chevron-down",
-        "lucide:chevron-right",
-        "lucide:loader-circle",
-        "lucide:refresh-cw",
-        "lucide:search",
-        "lucide:x",
-      ],
     },
   },
-  ui: {
-    fonts: false,
-    colorMode: false,
+  postcss: {
+    plugins: { "@tailwindcss/postcss": {} },
   },
   css: ["~/assets/css/main.css"],
   future: {

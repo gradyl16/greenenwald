@@ -1,18 +1,17 @@
 <template>
-  <UAccordion :items="items">
-    <template #default="{ item }">
-      <span>{{ item.label }}</span>
-      <time
-        v-if="item.date"
-        :datetime="item.date"
-        class="shrink-0 text-xs text-ctp-overlay1"
-      >
-        {{ formatMonth(item.date) }}
-      </time>
-    </template>
-  </UAccordion>
+  <ul>
+    <HomeNewsItem
+      v-for="item in items"
+      :key="item.label"
+      :item="item"
+      :model-value="opened === item.label"
+      @update:model-value="opened = $event ? item.label : undefined"
+    />
+  </ul>
 </template>
 
 <script setup lang="ts">
-defineProps<{ items: (NewsItem & { ui: { leadingIcon?: string } })[] }>();
+defineProps<{ items: AccentedNewsItem[] }>();
+
+const opened = ref<string>();
 </script>

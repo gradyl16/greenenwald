@@ -1,6 +1,7 @@
 @import "tailwindcss";
-@import "@nuxt/ui";
 @import "@catppuccin/tailwindcss/frappe.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
   font-family: "Proxima Nova";
@@ -33,28 +34,16 @@
 }
 
 @layer base {
-  :root,
-  .light,
+  .light {
+    color-scheme: light;
+  }
+
   .dark {
-    --ui-text-dimmed: var(--color-ctp-overlay1);
-    --ui-text-muted: var(--color-ctp-subtext0);
-    --ui-text-toned: var(--color-ctp-subtext1);
-    --ui-text: var(--color-ctp-subtext1);
-    --ui-text-highlighted: var(--color-ctp-text);
-    --ui-text-inverted: var(--color-ctp-base);
-    --ui-bg: var(--color-ctp-base);
-    --ui-bg-muted: var(--color-ctp-mantle);
-    --ui-bg-elevated: var(--color-ctp-surface0);
-    --ui-bg-accented: var(--color-ctp-surface1);
-    --ui-bg-inverted: var(--color-ctp-text);
-    --ui-border: var(--color-ctp-surface0);
-    --ui-border-muted: var(--color-ctp-surface0);
-    --ui-border-accented: var(--color-ctp-surface1);
-    --ui-border-inverted: var(--color-ctp-text);
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-ctp-base text-ctp-text caret-ctp-rosewater;
+    @apply bg-ctp-base text-ctp-text caret-ctp-rosewater antialiased;
   }
 
   ::selection {

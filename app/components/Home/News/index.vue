@@ -72,7 +72,7 @@ const VISIBLE = 2;
 
 const items = entries.map((item, i) => ({
   ...item,
-  ui: { leadingIcon: ACCENTS[i % ACCENTS.length] },
+  accent: ACCENTS[i % ACCENTS.length]!,
 }));
 const visible = items.slice(0, VISIBLE);
 const folded = items.slice(VISIBLE);

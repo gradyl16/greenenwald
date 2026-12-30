@@ -4,3 +4,7 @@ export interface NewsItem {
   date?: string;
   content: string;
 }
+
+export interface AccentedNewsItem extends NewsItem {
+  accent: string;
+}
