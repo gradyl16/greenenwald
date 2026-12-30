@@ -35,7 +35,7 @@ const items: MenuItem[] = [
     label: "CV",
     icon: "uil:file-alt",
     color: "teal",
-    to: "/Greenenwald_CV_2026.pdf",
+    to: CV_URL,
   },
 ];
 
