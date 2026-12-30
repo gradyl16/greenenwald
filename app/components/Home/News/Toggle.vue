@@ -8,16 +8,16 @@
     <span
       aria-hidden="true"
       :class="[
-        'flex -space-x-2 overflow-hidden transition-all',
+        'flex -space-x-1.5 overflow-hidden transition-all',
         expanded ? 'max-w-0 opacity-0' : 'me-3 max-w-40',
       ]"
     >
       <span
         v-for="item in items"
         :key="item.label"
-        class="flex size-7 items-center justify-center rounded-full bg-ctp-surface0 ring-2 ring-ctp-mantle"
+        class="flex size-8 items-center justify-center rounded-full bg-ctp-surface0 ring-2 ring-ctp-mantle"
       >
-        <Icon :name="item.icon" :class="['size-4', item.ui.leadingIcon]" />
+        <Icon :name="item.icon" :class="['size-3.5', item.ui.leadingIcon]" />
       </span>
     </span>
     <span class="text-base sm:text-lg">
