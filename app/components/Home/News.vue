@@ -1,78 +1,75 @@
 <template>
-  <BaseContainer>
-    <ProseH2>News</ProseH2>
-    <UAccordion :items="visible">
-      <template #default="{ item }">
-        <span>{{ item.label }}</span>
-        <time
-          v-if="item.date"
-          :datetime="item.date"
-          class="shrink-0 text-xs text-ctp-overlay1"
-        >
-          {{ formatMonth(item.date) }}
-        </time>
-      </template>
-    </UAccordion>
-    <template v-if="folded.length">
-      <div
-        :id="foldId"
-        :inert="!expanded"
-        :class="[
-          'grid transition-[grid-template-rows] ease-out motion-reduce:transition-none',
-          expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
-        ]"
+  <UAccordion :items="visible">
+    <template #default="{ item }">
+      <span>{{ item.label }}</span>
+      <time
+        v-if="item.date"
+        :datetime="item.date"
+        class="shrink-0 text-xs text-ctp-overlay1"
       >
-        <div class="overflow-hidden">
-          <UAccordion :items="folded" class="border-t border-ctp-surface0">
-            <template #default="{ item }">
-              <span>{{ item.label }}</span>
-              <time
-                v-if="item.date"
-                :datetime="item.date"
-                class="shrink-0 text-xs text-ctp-overlay1"
-              >
-                {{ formatMonth(item.date) }}
-              </time>
-            </template>
-          </UAccordion>
-        </div>
+        {{ formatMonth(item.date) }}
+      </time>
+    </template>
+  </UAccordion>
+  <template v-if="folded.length">
+    <div
+      :id="foldId"
+      :inert="!expanded"
+      :class="[
+        'grid transition-[grid-template-rows] ease-out motion-reduce:transition-none',
+        expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+      ]"
+    >
+      <div class="overflow-hidden">
+        <UAccordion :items="folded" class="border-t border-ctp-surface0">
+          <template #default="{ item }">
+            <span>{{ item.label }}</span>
+            <time
+              v-if="item.date"
+              :datetime="item.date"
+              class="shrink-0 text-xs text-ctp-overlay1"
+            >
+              {{ formatMonth(item.date) }}
+            </time>
+          </template>
+        </UAccordion>
       </div>
-      <button
-        type="button"
-        :aria-expanded="expanded"
-        :aria-controls="foldId"
-        class="flex w-full items-center border-t border-ctp-surface0 py-3.5 text-ctp-subtext0 transition-colors hover:text-ctp-lavender"
-        @click="expanded = !expanded"
+    </div>
+    <button
+      type="button"
+      :aria-expanded="expanded"
+      :aria-controls="foldId"
+      class="flex w-full items-center border-t border-ctp-surface0 py-3.5 text-ctp-subtext0 transition-colors hover:text-ctp-lavender"
+      @click="expanded = !expanded"
+    >
+      <span
+        :class="[
+          'flex -space-x-2 overflow-hidden transition-all',
+          expanded ? 'max-w-0 opacity-0' : 'me-3 max-w-40',
+        ]"
+        aria-hidden="true"
       >
         <span
-          :class="[
-            'flex -space-x-2 overflow-hidden transition-all',
-            expanded ? 'max-w-0 opacity-0' : 'me-3 max-w-40',
-          ]"
-          aria-hidden="true"
+          v-for="item in folded"
+          :key="item.label"
+          class="flex size-7 items-center justify-center rounded-full bg-ctp-surface0 ring-2 ring-ctp-mantle"
         >
-          <span
-            v-for="item in folded"
-            :key="item.label"
-            class="flex size-7 items-center justify-center rounded-full bg-ctp-surface0 ring-2 ring-ctp-mantle"
-          >
-            <Icon :name="item.icon!" :class="['size-4', item.ui.leadingIcon]" />
-          </span>
+          <Icon :name="item.icon!" :class="['size-4', item.ui.leadingIcon]" />
         </span>
-        <span class="text-base sm:text-lg">
-          {{ expanded ? "Show less" : `${folded.length} more` }}
-        </span>
-        <Icon
-          name="lucide:chevron-down"
-          :class="[
-            'ms-auto size-5 transition-transform',
-            expanded && 'rotate-180',
-          ]"
-          aria-hidden="true"
-        />
-      </button>
-    </template>
-  </BaseContainer>
+      </span>
+      <span class="text-base sm:text-lg">
+        {{ expanded ? "Show less" : `${folded.length} more` }}
+      </span>
+      <Icon
+        name="lucide:chevron-down"
+        :class="[
+          'ms-auto size-5 transition-transform',
+          expanded && 'rotate-180',
+        ]"
+        aria-hidden="true"
+      />
+    </button>
+  </template>
 </template>
 
 <script setup lang="ts">

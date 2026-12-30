@@ -1,6 +1,6 @@
 <template>
   <Transition name="fade" mode="out-in">
-    <BaseContainer :key="route.path" class="!p-2 mt-2">
+    <BaseContainer :key="route.path" compact class="mt-2">
       <div class="flex items-center justify-between gap-2">
         <nav aria-label="Main">
           <ul class="flex flex-wrap items-center">

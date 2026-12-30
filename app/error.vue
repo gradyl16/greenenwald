@@ -4,8 +4,8 @@
     :headline="is404 ? 'Page Not Found' : 'Something Went Wrong'"
     :tagline="`Error ${error.statusCode}`"
   >
-    <ProseSection>
-      <BaseContainer class="flex flex-col items-center text-center">
+    <BaseSection>
+      <div class="flex flex-col items-center text-center">
         <Icon
           :name="is404 ? 'uil:compass' : 'uil:exclamation-triangle'"
           class="size-12 text-ctp-mauve"
@@ -33,18 +33,15 @@
             Read the Blog
           </button>
         </div>
-      </BaseContainer>
-    </ProseSection>
-    <ProseSection v-if="is404 && latest.length">
-      <BaseContainer>
-        <ProseH2>Latest Posts</ProseH2>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <li v-for="post in latest" :key="post.path">
-            <BlogPreview :post="post" />
-          </li>
-        </ul>
-      </BaseContainer>
-    </ProseSection>
+      </div>
+    </BaseSection>
+    <BaseSection v-if="is404 && latest.length" title="Latest Posts">
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <li v-for="post in latest" :key="post.path">
+          <BlogPreview :post="post" />
+        </li>
+      </ul>
+    </BaseSection>
   </NuxtLayout>
 </template>
 

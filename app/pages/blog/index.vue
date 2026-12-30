@@ -1,16 +1,11 @@
 <template>
   <div>
-    <ProseSection id="about">
-      <BaseContainer>
-        <BlogAbout />
-      </BaseContainer>
-    </ProseSection>
-
-    <ProseSection id="recent">
-      <BaseContainer>
-        <BlogRecents />
-      </BaseContainer>
-    </ProseSection>
+    <BaseSection id="about" title="About">
+      <BlogAbout />
+    </BaseSection>
+    <BaseSection id="recent" title="Recent">
+      <BlogRecents />
+    </BaseSection>
   </div>
 </template>
 

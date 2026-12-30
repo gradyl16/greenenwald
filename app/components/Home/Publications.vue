@@ -1,10 +1,7 @@
 <template>
-  <BaseContainer>
-    <ProseH2>Publications</ProseH2>
-    <div class="flex flex-col gap-4">
-      <PublicationCard v-for="pub in pubs" :key="pub.title" :pub="pub" />
-    </div>
-  </BaseContainer>
+  <div class="flex flex-col gap-4">
+    <PublicationCard v-for="pub in pubs" :key="pub.title" :pub="pub" />
+  </div>
 </template>
 
 <script setup lang="ts">

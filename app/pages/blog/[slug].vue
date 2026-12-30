@@ -1,30 +1,28 @@
 <template>
   <div v-if="page">
-    <ProseSection>
-      <BaseContainer>
-        <div
-          :class="
-            toc.length
-              ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-10'
-              : ''
-          "
-        >
-          <article class="min-w-0">
-            <BlogToc
-              v-if="toc.length"
-              :links="toc"
-              collapsible
-              class="mb-6 lg:hidden"
-            />
-            <ContentRenderer :value="page" />
-            <BlogPostNav :current="route.path" />
-          </article>
-          <aside v-if="toc.length" class="hidden lg:block">
-            <BlogToc :links="toc" class="sticky top-6" />
-          </aside>
-        </div>
-      </BaseContainer>
-    </ProseSection>
+    <BaseSection>
+      <div
+        :class="
+          toc.length
+            ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-10'
+            : ''
+        "
+      >
+        <article class="min-w-0">
+          <BlogToc
+            v-if="toc.length"
+            :links="toc"
+            collapsible
+            class="mb-6 lg:hidden"
+          />
+          <ContentRenderer :value="page" />
+          <BlogPostNav :current="route.path" />
+        </article>
+        <aside v-if="toc.length" class="hidden lg:block">
+          <BlogToc :links="toc" class="sticky top-6" />
+        </aside>
+      </div>
+    </BaseSection>
     <BlogMorePosts :current="route.path" />
   </div>
 </template>

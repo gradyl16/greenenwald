@@ -1,5 +1,4 @@
 <template>
-  <ProseH2 class="!mt-0">About</ProseH2>
   <ProseP class="mb-4">
     Welcome to my blog! I intend to use this space to write about all sorts of
     cool stuff, including but not limited to:

@@ -1,15 +1,13 @@
 <template>
   <div>
-    <ProseSection id="about">
+    <BaseSection id="about" title="About">
       <HomeAbout />
-    </ProseSection>
-
-    <ProseSection id="news">
+    </BaseSection>
+    <BaseSection id="news" title="News">
       <HomeNews />
-    </ProseSection>
-
-    <ProseSection id="publications">
+    </BaseSection>
+    <BaseSection id="publications" title="Publications">
       <HomePublications />
-    </ProseSection>
+    </BaseSection>
   </div>
 </template>

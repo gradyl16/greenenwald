@@ -1,5 +1,4 @@
 <template>
-  <ProseH2 class="!mt-0">Recent</ProseH2>
   <div
     v-if="tags.length"
     role="group"
