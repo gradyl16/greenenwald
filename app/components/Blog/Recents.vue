@@ -5,21 +5,14 @@
     aria-label="Filter posts by tag"
     class="mb-5 flex flex-wrap gap-2"
   >
-    <button
+    <BasePill
       v-for="option in [null, ...tags]"
       :key="option ?? 'all'"
-      type="button"
-      :aria-pressed="selected === option"
-      :class="[
-        'rounded-full px-3 py-1 text-xs transition-colors',
-        selected === option
-          ? 'bg-ctp-mauve text-ctp-base'
-          : 'bg-ctp-surface0 text-ctp-subtext1 hover:bg-ctp-surface1 hover:text-ctp-text',
-      ]"
+      :pressed="selected === option"
       @click="select(option)"
     >
       {{ option ? `#${option}` : "All" }}
-    </button>
+    </BasePill>
   </div>
   <ul
     v-if="filtered.length"

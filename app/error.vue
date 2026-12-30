@@ -5,33 +5,23 @@
     :tagline="`Error ${error.statusCode}`"
   >
     <BaseSection>
-      <div class="flex flex-col items-center text-center">
+      <div class="flex flex-col items-center gap-4 text-center">
         <Icon
           :name="is404 ? 'uil:compass' : 'uil:exclamation-triangle'"
           class="size-12 text-ctp-mauve"
         />
-        <ProseP class="mt-4 max-w-md">
+        <ProseP class="max-w-md">
           {{
             is404
               ? "The page you're looking for doesn't exist. It may have moved, or the link might be broken."
               : "An unexpected error occurred. Please try again later."
           }}
         </ProseP>
-        <div class="mt-4 flex flex-wrap justify-center gap-3">
-          <button
-            type="button"
-            class="rounded-full bg-ctp-mauve px-5 py-2 font-semibold text-ctp-base transition-all hover:brightness-110"
-            @click="navigateTo('/')"
-          >
+        <div class="flex flex-wrap justify-center gap-3">
+          <BaseButton variant="solid" @click="navigateTo('/')">
             Back Home
-          </button>
-          <button
-            type="button"
-            class="rounded-full border border-ctp-surface1 px-5 py-2 font-semibold text-ctp-subtext1 transition-colors hover:bg-ctp-surface0 hover:text-ctp-text"
-            @click="navigateTo('/blog')"
-          >
-            Read the Blog
-          </button>
+          </BaseButton>
+          <BaseButton @click="navigateTo('/blog')">Read the Blog</BaseButton>
         </div>
       </div>
     </BaseSection>

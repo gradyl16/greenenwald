@@ -6,7 +6,7 @@
       <time :datetime="post.date">{{ formatDate(post.date) }}</time>
       <span aria-hidden="true">·</span>
       <span>{{ post.readingTime }} min read</span>
-      <BlogDraftBadge v-if="post.draft" />
+      <BasePill v-if="post.draft" warning>Draft</BasePill>
     </p>
     <ul
       v-if="post.tags?.length"
@@ -14,12 +14,9 @@
       aria-label="Tags"
     >
       <li v-for="tag in post.tags" :key="tag">
-        <NuxtLink
-          :to="{ path: '/blog', query: { tag } }"
-          class="block rounded-full bg-ctp-surface0 px-2.5 py-0.5 text-xs text-ctp-subtext1 transition-colors hover:bg-ctp-surface1 hover:text-ctp-text"
+        <BasePill :to="`/blog?tag=${encodeURIComponent(tag)}`"
+          >#{{ tag }}</BasePill
         >
-          #{{ tag }}
-        </NuxtLink>
       </li>
     </ul>
   </div>

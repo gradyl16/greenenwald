@@ -1,22 +1,6 @@
 <template>
   <BaseCard>
-    <component
-      :is="pub.pdf ? NuxtLink : 'div'"
-      v-bind="
-        pub.pdf
-          ? { to: pub.pdf, target: '_blank', rel: 'noopener', external: true }
-          : {}
-      "
-      class="group inline-block no-underline"
-    >
-      <ProseH4
-        class="!my-0 max-sm:!text-[0.9375rem] !text-ctp-mauve transition-colors"
-        :class="{ 'group-hover:!text-ctp-pink': pub.pdf }"
-      >
-        {{ pub.title }}
-      </ProseH4>
-    </component>
-
+    <BaseCardTitle as="h4" :to="pub.pdf">{{ pub.title }}</BaseCardTitle>
     <p class="mt-2 text-ctp-subtext1">
       <template v-for="author in authors" :key="author.name">
         <span
@@ -27,39 +11,32 @@
         >{{ author.sep }}
       </template>
     </p>
-
     <p class="text-ctp-subtext0">
       <span v-if="!pub.published" class="italic opacity-80">(To appear) </span>
       In the Proceedings of the
       <ProseA :href="pub.venue.url" underline>{{ pub.venue.name }}</ProseA>
     </p>
-    <p class="mt-1 text-xs sm:text-sm text-ctp-overlay1">
+    <p class="mt-1 text-xs text-ctp-overlay1 sm:text-sm">
       {{ pub.venue.date }}, {{ pub.venue.loc }}
     </p>
-    <ul class="mt-3 flex flex-wrap gap-2 text-xs">
+    <ul class="mt-3 flex flex-wrap gap-2">
       <li v-for="link in links" :key="link.label">
-        <NuxtLink
-          :to="link.to"
-          target="_blank"
-          rel="noopener"
-          external
-          :class="BUTTON"
-        >
-          <Icon :name="link.icon" class="size-3.5" />
+        <BaseButton :to="link.to" :icon="link.icon" size="sm">
           {{ link.label }}
-        </NuxtLink>
+        </BaseButton>
       </li>
       <li>
-        <button type="button" :class="BUTTON" @click="copy(bibtex)">
-          <Icon
-            :name="copied ? 'uil:check-circle' : 'uil:copy'"
-            :class="['size-3.5', copied && 'text-ctp-green']"
-          />
+        <BaseButton
+          :icon="copied ? 'uil:check-circle' : 'uil:copy'"
+          :icon-class="copied && 'text-ctp-green'"
+          size="sm"
+          @click="copy(bibtex)"
+        >
           {{ copied ? "Copied!" : "BibTeX" }}
-        </button>
-        <span class="sr-only" aria-live="polite">{{
-          copied ? "BibTeX copied to clipboard" : ""
-        }}</span>
+        </BaseButton>
+        <span class="sr-only" aria-live="polite">
+          {{ copied ? "BibTeX copied to clipboard" : "" }}
+        </span>
       </li>
     </ul>
     <p
@@ -73,16 +50,11 @@
 </template>
 
 <script setup lang="ts">
-import { NuxtLink } from "#components";
-
 const SELF = "Dylen Greenenwald";
 
-const props = defineProps<{
-  pub: Publication;
-}>();
+const props = defineProps<{ pub: Publication }>();
 
-const BUTTON =
-  "flex items-center gap-1.5 rounded-full border border-ctp-surface1 px-3 py-1 text-ctp-subtext1 transition-colors hover:border-ctp-mauve/60 hover:bg-ctp-surface0 hover:text-ctp-text";
+const { copied, copy } = useCopy();
 
 const links = computed(() =>
   [
@@ -93,8 +65,6 @@ const links = computed(() =>
 );
 
 const bibtex = computed(() => props.pub.bibtex ?? toBibtex(props.pub));
-
-const { copied, copy } = useCopy();
 
 const authors = computed(() => {
   const list = props.pub.authors;
