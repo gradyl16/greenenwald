@@ -5,7 +5,14 @@
         <nav aria-label="Main">
           <ul class="flex flex-wrap items-center">
             <li v-for="item in items" :key="item.to">
-              <NavigationItem :item="item" :active="isActive(item)" />
+              <BaseNavButton
+                :to="item.to"
+                :icon="item.icon"
+                :color="item.color"
+                :active="isActive(item.to)"
+              >
+                {{ item.label }}
+              </BaseNavButton>
             </li>
           </ul>
         </nav>
@@ -22,26 +29,19 @@
 const route = useRoute();
 
 const items: MenuItem[] = [
-  { label: "Home", icon: "uil:home", iconClass: "text-ctp-pink", to: "/" },
-  {
-    label: "Blog",
-    icon: "uil:laptop",
-    iconClass: "text-ctp-blue",
-    to: "/blog",
-  },
+  { label: "Home", icon: "uil:home", color: "pink", to: "/" },
+  { label: "Blog", icon: "uil:laptop", color: "blue", to: "/blog" },
   {
     label: "CV",
     icon: "uil:file-alt",
-    iconClass: "text-ctp-teal",
+    color: "teal",
     to: "/Greenenwald_CV_2026.pdf",
-    target: "_blank",
-    external: true,
   },
 ];
 
 const isBlog = computed(() => route.path.startsWith("/blog"));
 
-const isActive = (item: MenuItem) =>
-  !item.external &&
-  (item.to === "/" ? route.path === "/" : route.path.startsWith(item.to));
+const isActive = (to: string) =>
+  !isExternalUrl(to) &&
+  (to === "/" ? route.path === "/" : route.path.startsWith(to));
 </script>

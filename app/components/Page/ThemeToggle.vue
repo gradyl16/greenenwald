@@ -1,17 +1,12 @@
 <template>
   <ClientOnly>
-    <button
-      type="button"
-      :aria-label="`Switch to ${isDark ? 'light' : 'dark'} theme`"
-      :title="`Switch to ${isDark ? 'light' : 'dark'} theme`"
-      class="flex items-center p-2 sm:mx-2 rounded-xl text-ctp-subtext1 hover:text-ctp-text hover:bg-ctp-surface0 transition-all"
+    <BaseNavButton
+      :icon="isDark ? 'uil:sun' : 'uil:moon'"
+      color="peach"
+      :aria-label="label"
+      :title="label"
       @click="toggle"
-    >
-      <Icon
-        :name="isDark ? 'uil:sun' : 'uil:moon'"
-        class="w-5 h-5 text-ctp-peach"
-      />
-    </button>
+    />
     <template #fallback>
       <span class="block size-9 sm:mx-2" />
     </template>
@@ -20,6 +15,10 @@
 
 <script setup lang="ts">
 const isDark = ref(false);
+
+const label = computed(
+  () => `Switch to ${isDark.value ? "light" : "dark"} theme`,
+);
 
 onMounted(() => {
   isDark.value = document.documentElement.classList.contains("dark");

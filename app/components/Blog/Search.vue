@@ -1,16 +1,17 @@
 <template>
-  <button
-    type="button"
+  <BaseNavButton
+    icon="uil:search"
+    color="yellow"
     aria-label="Search posts"
     aria-keyshortcuts="Meta+K Control+K"
-    class="flex items-center gap-1.5 sm:gap-2 p-2 sm:mx-2 rounded-xl text-ctp-subtext1 hover:text-ctp-text hover:bg-ctp-surface0 transition-all"
     @click="open = true"
   >
-    <Icon name="uil:search" class="w-5 h-5 text-ctp-yellow" />
     <span class="hidden sm:inline">Search</span>
-    <UKbd value="meta" class="hidden md:inline-flex" />
-    <UKbd value="K" class="hidden md:inline-flex -ms-1" />
-  </button>
+    <span class="hidden gap-1 md:flex">
+      <UKbd value="meta" />
+      <UKbd value="K" />
+    </span>
+  </BaseNavButton>
   <UModal
     v-model:open="open"
     title="Search posts"
