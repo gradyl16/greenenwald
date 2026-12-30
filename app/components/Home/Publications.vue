@@ -1,7 +1,9 @@
 <template>
-  <div class="flex flex-col gap-4">
-    <PublicationCard v-for="pub in pubs" :key="pub.title" :pub="pub" />
-  </div>
+  <BaseSection title="Publications">
+    <div class="flex flex-col gap-4">
+      <PublicationCard v-for="pub in pubs" :key="pub.title" :pub="pub" />
+    </div>
+  </BaseSection>
 </template>
 
 <script setup lang="ts">

@@ -1,9 +1,11 @@
 <template>
-  <template v-if="filtered.length">
-    <BlogTagFilter v-model="selected" :tags="tags" class="mb-5" />
-    <BlogPostGrid :posts="filtered" wide />
-  </template>
-  <ProseP v-else>No posts yet. Check back soon!</ProseP>
+  <BaseSection title="Recent">
+    <template v-if="filtered.length">
+      <BlogTagFilter v-model="selected" :tags="tags" class="mb-5" />
+      <BlogPostGrid :posts="filtered" wide />
+    </template>
+    <ProseP v-else>No posts yet. Check back soon!</ProseP>
+  </BaseSection>
 </template>
 
 <script setup lang="ts">

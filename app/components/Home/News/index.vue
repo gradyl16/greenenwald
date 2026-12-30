@@ -1,15 +1,17 @@
 <template>
-  <HomeNewsList :items="visible" />
-  <template v-if="folded.length">
-    <BaseCollapse :id="foldId" :open="expanded">
-      <HomeNewsList :items="folded" class="border-t border-ctp-surface0" />
-    </BaseCollapse>
-    <HomeNewsToggle
-      v-model="expanded"
-      :items="folded"
-      :aria-controls="foldId"
-    />
-  </template>
+  <BaseSection title="News">
+    <HomeNewsList :items="visible" />
+    <template v-if="folded.length">
+      <BaseCollapse :id="foldId" :open="expanded">
+        <HomeNewsList :items="folded" class="border-t border-ctp-surface0" />
+      </BaseCollapse>
+      <HomeNewsToggle
+        v-model="expanded"
+        :items="folded"
+        :aria-controls="foldId"
+      />
+    </template>
+  </BaseSection>
 </template>
 
 <script setup lang="ts">

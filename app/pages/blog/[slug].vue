@@ -1,8 +1,6 @@
 <template>
   <div v-if="page">
-    <BaseSection>
-      <BlogArticle :page="page" />
-    </BaseSection>
+    <BlogArticle :page="page" />
     <BlogMorePosts :current="page.path" />
   </div>
 </template>
