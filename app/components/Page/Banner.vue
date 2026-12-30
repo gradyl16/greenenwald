@@ -2,17 +2,12 @@
   <Transition name="fade" mode="out-in">
     <BaseContainer :key="content.headline" class="mt-2 text-center">
       <ProseH1 class="mx-auto">{{ content.headline }}</ProseH1>
-      <p class="!text-ctp-pink mt-2">{{ content.tagline }}</p>
+      <p class="mt-2 text-ctp-pink">{{ content.tagline }}</p>
       <slot />
-      <NuxtPicture
+      <PagePortrait
         v-if="!isBlog && !headline"
+        round
         class="mt-5 flex justify-center sm:hidden"
-        src="/images/portrait.webp"
-        alt="Portrait of Dylen Greenenwald"
-        :img-attrs="{
-          class:
-            'size-32 rounded-full object-cover object-[50%_15%] ring-2 ring-ctp-surface1',
-        }"
       />
     </BaseContainer>
   </Transition>

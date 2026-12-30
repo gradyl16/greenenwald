@@ -29,13 +29,6 @@
         stimulates the mind, so feel free to reach out for a conversation!
       </ProseP>
     </div>
-    <NuxtPicture
-      class="hidden sm:block"
-      src="/images/portrait.webp"
-      alt="Portrait of Dylen Greenenwald"
-      :img-attrs="{
-        class: 'rounded-3xl w-full max-w-4xl',
-      }"
-    />
+    <PagePortrait class="hidden sm:block" />
   </div>
 </template>

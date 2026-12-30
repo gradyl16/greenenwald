@@ -1,18 +1,14 @@
 <template>
   <PageWrapper>
-    <ProseMain>
+    <template #banner>
       <PageBanner
         :headline="headline ?? post?.title"
         :tagline="tagline ?? 'A hacker\'s blog'"
       >
         <BlogPostMeta v-if="post && !headline" :post="post" />
       </PageBanner>
-      <NavigationMenu />
-      <div id="content" tabindex="-1" class="outline-none">
-        <slot />
-      </div>
-    </ProseMain>
-    <PageFooter />
+    </template>
+    <slot />
   </PageWrapper>
 </template>
 
