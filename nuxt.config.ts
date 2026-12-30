@@ -1,3 +1,22 @@
+import { execFileSync } from "node:child_process";
+
+// Date of the last commit to a post, if it was edited after being published
+const lastEdited = (path: string, published: string) => {
+  try {
+    const dates = execFileSync(
+      "git",
+      ["log", "--follow", "--format=%as", "--", path],
+      { encoding: "utf8" },
+    )
+      .trim()
+      .split("\n");
+    const latest = dates[0]!;
+    return latest > dates.at(-1)! && latest > published ? latest : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 export default defineNuxtConfig({
   app: {
     head: {
@@ -102,6 +121,10 @@ export default defineNuxtConfig({
         .split(/\s+/)
         .filter(Boolean).length;
       content.readingTime = Math.max(1, Math.round(words / 200));
+      content.updated = lastEdited(
+        `content/${file.id.replace(/^blog\//, "")}`,
+        String(content.date),
+      );
     },
   },
   hub: {

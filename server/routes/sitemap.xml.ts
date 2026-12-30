@@ -4,11 +4,11 @@ export default defineEventHandler(async (event) => {
   const { siteUrl } = useRuntimeConfig(event).public;
   const posts = await queryCollection(event, "blog")
     .where("draft", "=", false)
-    .select("path", "date")
+    .select("path", "date", "updated")
     .all();
 
   const latest = posts
-    .map((p) => p.date)
+    .map((p) => p.updated ?? p.date)
     .sort()
     .at(-1);
 
@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
     { loc: `${siteUrl}/blog/archive`, lastmod: latest },
     ...posts.map((post) => ({
       loc: `${siteUrl}${post.path}`,
-      lastmod: post.date,
+      lastmod: post.updated ?? post.date,
     })),
   ];
 

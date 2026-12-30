@@ -27,6 +27,7 @@ useSeoMeta({
   ogDescription: page.value.description,
   ogType: "article",
   articlePublishedTime: page.value.date,
+  articleModifiedTime: page.value.updated,
   articleTag: page.value.tags,
 });
 </script>
