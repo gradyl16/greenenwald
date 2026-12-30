@@ -6,7 +6,7 @@
       <BasePill v-if="post.draft" warning>Draft</BasePill>
     </p>
     <hr class="border-ctp-surface0" />
-    <ProseP class="mt-4 text-sm">{{ post.description }}</ProseP>
+    <ProseP small class="mt-4">{{ post.description }}</ProseP>
     <BlogTagList :tags="post.tags" class="mt-auto pt-2" />
   </BaseCard>
 </template>

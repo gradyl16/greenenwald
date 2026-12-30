@@ -24,7 +24,7 @@ export default defineAppConfig({
         label: "flex flex-1 items-baseline justify-between gap-3",
         trigger:
           "text-base sm:text-xl text-ctp-text transition-colors hover:text-ctp-lavender",
-        body: "text-sm sm:text-base text-ctp-subtext0",
+        body: "text-base sm:text-lg text-ctp-subtext0",
         trailingIcon:
           "text-ctp-overlay1 transition-[color,transform,rotate] group-hover:text-ctp-lavender",
         leadingIcon: "text-ctp-overlay1",
