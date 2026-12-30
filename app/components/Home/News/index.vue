@@ -21,7 +21,7 @@ const entries: NewsItem[] = [
     icon: "uil:presentation-check",
     date: "2026-10",
     content:
-      "Thanks to hard work and my amazing committee, I am now officially a Ph.D. Candidate! My presentation on adversarial web tracking in the online advertising industry was well received, and will serve as a good starting point for my upcoming thesis research.",
+      "Thanks to hard work and my amazing committee, I am now officially a Ph.D. candidate! My presentation on adversarial web tracking in the online advertising industry was well received, and will serve as a good starting point for my upcoming thesis research.",
   },
   {
     label: "Received First Award at PRISM '26",
@@ -42,21 +42,21 @@ const entries: NewsItem[] = [
     date: "2024-05",
     icon: "uil:graduation-cap",
     content:
-      "I received my Bachelor Degree in Computer Science from the University of Illinois at Chicago. I graduated with Summa Cum Laude Latin Honors, finishing with a GPA of 3.92.",
+      "I received my bachelor's degree in computer science from the University of Illinois at Chicago. I graduated with summa cum laude Latin honors, finishing with a GPA of 3.92.",
   },
   {
     label: "Committed to Ph.D. Program @ UIUC",
     date: "2024-03",
     icon: "uil:lock",
     content:
-      "After deep consideration, I've decided to attend the University of Illinois at Urbana-Champaign to pursue my Ph.D. in Computer Science. I will broadly study cybersecurity, starting in the fall of 2024.",
+      "After deep consideration, I've decided to attend the University of Illinois at Urbana-Champaign to pursue my Ph.D. in computer science. I will broadly study cybersecurity, starting in the fall of 2024.",
   },
   {
     label: "First Internship",
     date: "2023-12",
     icon: "uil:rocket",
     content:
-      "I accepted a winter sprinternship at Nvisia! I will be working as a DevSecOps Engineer on an internal profile building service that will aid in marketing their consultants to clients, getting exposure to Azure Cloud platforms along the way.",
+      "I accepted a winter sprinternship at Nvisia! I will be working as a DevSecOps engineer on an internal profile building service that will aid in marketing their consultants to clients, getting exposure to Azure cloud platforms along the way.",
   },
 ];
 
