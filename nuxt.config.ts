@@ -93,6 +93,7 @@ export default defineNuxtConfig({
           langs: [
             "bash",
             "shell",
+            "c",
             "python",
             "javascript",
             "typescript",

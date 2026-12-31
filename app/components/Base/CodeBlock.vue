@@ -60,6 +60,7 @@ const languageIconMap: Record<string, string> = {
   bash: "mdi:console",
   sh: "mdi:console",
   shell: "mdi:console",
+  c: "vscode-icons:file-type-c",
   python: "vscode-icons:file-type-python",
   javascript: "vscode-icons:file-type-js-official",
   typescript: "vscode-icons:file-type-ts",
