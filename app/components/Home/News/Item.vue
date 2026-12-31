@@ -27,7 +27,9 @@
       />
     </button>
     <BaseCollapse :id="id" :open="open">
-      <p class="pb-3.5 text-ctp-subtext0">{{ item.content }}</p>
+      <p class="pb-3.5 text-base text-ctp-subtext0 sm:text-lg">
+        {{ item.content }}
+      </p>
     </BaseCollapse>
   </li>
 </template>
