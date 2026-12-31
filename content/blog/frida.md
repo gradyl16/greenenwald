@@ -2,7 +2,7 @@
 title: Dynamic Analysis with Frida
 description: While static analysis can give us a good picture of what a program might do, it misses runtime state. Learn how to apply the world's best dynamic analysis framework to inspect processes at runtime.
 date: "2026-12-30"
-draft: true
+draft: false
 tags: [security, analysis, typescript, python]
 ---
 
