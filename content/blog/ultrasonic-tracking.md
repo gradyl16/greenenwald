@@ -1,8 +1,8 @@
 ---
-title: Your Phone's Microphone is a Liability
-description: Ultrasonic beacons let advertisers link your TV, laptop, and phone using sounds above the range of human hearing. Here is how they work, and how to build one in 30 lines of Python. What's next in audio tracking?
+title: Sneaky Recording Tactics
+description: Ultrasonic beacons let advertisers link your devices using sounds above the range of human hearing. Learn how they work, and how to build one in 30 lines of Python. What's next in audio tracking?
 date: "2026-10-14"
-tags: [privacy, tracking, python]
+tags: [privacy, tracking, python, audio]
 ---
 
 Most cross-device tracking relies on things you can at least reason about: logging into the same account on two devices, sharing an IP address, or a browser fingerprint that is (relatively) stable. **Ultrasonic cross-device tracking** (uXDT) is an exception. It uses _sound_ as the identifying signal -- specifically sound pitched just above what most adults can hear.
