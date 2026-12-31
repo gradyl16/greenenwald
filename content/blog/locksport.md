@@ -30,7 +30,7 @@ That imperfection is the whole attack. If you apply a light turning force to the
 
 ## Single Pin Picking
 
-Single pin picking exploits the binding pin one step at a time. You need two tools:
+Single pin picking exploits the binding pin one step at a time. There are alternative methods, like raking, which kinda just brute force the lock with a tool that vaguely resembles a key combing the pin stacks until they (hopefully) align. For single pin picking, you need two tools:
 
 - a **tension wrench**, which goes into the keyway and applies that light turning force
 - a **pick**, usually a short hook, which pushes individual pins up
@@ -43,7 +43,7 @@ The loop looks like this:
 4. The pin is now **set**: the plug's rotation holds the driver pin up in the housing.
 5. That slight rotation causes a new pin to bind. Find it, and repeat.
 
-Once the last pin is set, the plug turns completely and the lock opens. I often see advice that light tension is preferable to heavier tension. The argument posits that too much force binds every pin at once, so none of them will set. My experience has always been that applying as much force as possible while only binding a single pin is ideal. You get more feedback, and the experience feels much more manageable when you're not second guessing yourself at each pin, which results in restarts. That said, I am still very new to lockpicking, so take my advice with a grain of salt.
+Once the last pin is set, the plug turns completely and the lock opens. I often see advice that light tension is preferable to heavier tension. The argument posits that too much force binds every pin at once, so none of them will set. My experience has always been that applying as much force as possible while only binding a single pin is ideal. You get more feedback, and the experience feels much more manageable when you're not second guessing yourself at each pin, which results in restarts. That said, I am still relatively new to lockpicking, so take my advice with a grain of salt.
 
 ## Security Pins
 
